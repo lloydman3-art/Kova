@@ -7,51 +7,54 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="KOVA" />
   <meta name="theme-color" content="#0B0D0C" />
-  <title>KOVA — Reste à vivre</title>
+  <title>KOVA — Reste à vivre &amp; Épargne</title>
 
-  <!-- Favicon SVG KOVA (Obsidian & Volt, full-bleed #0B0D0C) -->
+  <!-- Favicon SVG inline exact KOVA (Obsidian & Volt, fond plein #0B0D0C) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='b' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFFFFF'/%3E%3Cstop offset='100%25' stop-color='%23D2DBD6'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23C6FF3D'/%3E%3Cstop offset='100%25' stop-color='%238AF55B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='%230B0D0C'/%3E%3Cg transform='translate(12,12) scale(0.8)'%3E%3Cpath d='M 18 89 L 18 46 A 28 28 0 0 1 46 18 L 88 18 Q 94 18 89.8 22.2 L 76.8 35.2 Q 74 38 70 38 L 46 38 A 8 8 0 0 0 38 46 L 38 70 Q 38 74 35.2 76.8 L 22.2 89.8 Q 18 94 18 88 Z' transform='translate(-2.5, 2.5)' fill='url(%23b)'/%3E%3Cpath d='M 18 89 L 18 46 A 28 28 0 0 1 46 18 L 88 18 Q 94 18 89.8 22.2 L 76.8 35.2 Q 74 38 70 38 L 46 38 A 8 8 0 0 0 38 46 L 38 70 Q 38 74 35.2 76.8 L 22.2 89.8 Q 18 94 18 88 Z' transform='translate(2.5, -2.5) rotate(180 60 60)' fill='url(%23b)'/%3E%3Crect x='43' y='54' width='34' height='12' rx='6' transform='rotate(-45 60 60)' fill='url(%23c)'/%3E%3C/g%3E%3C/svg%3E" />
-  <!-- Apple Touch Icon (dynamically populated with 512x512 PNG on load) -->
+  <!-- Apple Touch Icon (généré en PNG 512x512 au chargement) -->
   <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
 
-  <!-- Google Fonts: Inter & Space Grotesk -->
+  <!-- Typographie : Inter & Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       KOVA — OBSIDIAN & MATTE TITANIUM DESIGN TOKENS (ZERO NEON GLOW)
+       KOVA — DESIGN SYSTEM OBSIDIAN & VOLT (ZÉRO GLOW NÉON, TITANE MAT)
        ========================================================================== */
     :root {
       --bg-oled: #0B0D0C;
-      --surface-titanium: linear-gradient(135deg, #161918 0%, #0E100F 55%, #131615 100%);
-      --surface-glass: rgba(18, 21, 20, 0.78);
+      --surface-titanium: linear-gradient(135deg, #1A1D1C 0%, #0E100F 50%, #161918 100%);
+      --surface-card: #121514;
+      --surface-glass: rgba(18, 21, 20, 0.84);
       --surface-subtle: rgba(255, 255, 255, 0.035);
-      --surface-hover: rgba(255, 255, 255, 0.065);
-      --border-hairline: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+
+      --border-hairline: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.10);
 
       --text-primary: #F2F4F3;
-      --text-secondary: rgba(242, 244, 243, 0.56);
-      --text-tertiary: rgba(242, 244, 243, 0.34);
+      --text-secondary: rgba(242, 244, 243, 0.58);
+      --text-tertiary: rgba(242, 244, 243, 0.36);
 
-      /* Active Account Theme (dynamically updated by JS) */
+      /* Couleur d'accent dynamique du compte actif */
       --accent: #C6FF3D;
       --accent-end: #8AF55B;
       --accent-ink: #0B0D0C;
       --accent-rgb: 198, 255, 61;
 
-      --danger: #EF4444;
-      --success: #30D158;
+      --amber: #F59E0B;
+      --coral: #FF5A5F;
+      --emerald: #32D74B;
 
       --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
       --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
 
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
+      --radius-xl: 22px;
+      --radius-lg: 17px;
+      --radius-md: 13px;
       --radius-sm: 10px;
       --radius-pill: 9999px;
 
@@ -92,22 +95,8 @@
       font-family: var(--font-display);
     }
 
-    /* Extremely discreet ambient tint (max opacity 0.06, zero neon glow) */
-    .ambient-tint {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background: radial-gradient(
-        ellipse 85% 45% at 50% -10%,
-        rgba(var(--accent-rgb), 0.06) 0%,
-        transparent 70%
-      );
-      transition: background 0.4s ease;
-    }
-
     /* ==========================================================================
-       APP SHELL (iPhone 13 Mobile-First, centered on Desktop)
+       APP SHELL (iPhone-First, centré proprement sur Desktop)
        ========================================================================== */
     .app-shell {
       position: relative;
@@ -117,79 +106,76 @@
       min-height: 100dvh;
       margin: 0 auto;
       padding-top: calc(var(--safe-top) + 12px);
-      padding-bottom: calc(106px + var(--safe-bottom));
-      padding-left: 16px;
-      padding-right: 16px;
+      padding-bottom: calc(104px + var(--safe-bottom));
+      padding-left: 15px;
+      padding-right: 15px;
     }
 
     @media (min-width: 480px) {
       .app-shell {
-        border-left: 1px solid rgba(255, 255, 255, 0.06);
-        border-right: 1px solid rgba(255, 255, 255, 0.06);
+        border-left: 1px solid rgba(255, 255, 255, 0.07);
+        border-right: 1px solid rgba(255, 255, 255, 0.07);
       }
     }
 
     /* ==========================================================================
-       SURFACES: MATTE TITANIUM & SMOKED GLASS
+       SURFACES : TITANE NOIR MAT & VERRE FUMÉ (ZÉRO GLOW)
        ========================================================================== */
     .titanium-card {
       position: relative;
       background: var(--surface-titanium);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-xl);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45), var(--specular-top);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48), var(--specular-top);
       overflow: hidden;
+      transition: border-color 0.25s ease;
     }
 
-    .titanium-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: radial-gradient(
-        circle at 88% 8%,
-        rgba(var(--accent-rgb), 0.055) 0%,
-        transparent 52%
-      );
-      pointer-events: none;
+    .titanium-card.strict-mode {
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
-    .glass-panel {
-      background: var(--surface-glass);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+    .titanium-card.danger-mode {
+      border-color: rgba(255, 90, 95, 0.5);
+    }
+
+    .panel {
+      background: var(--surface-card);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-lg);
       box-shadow: var(--specular-top);
       overflow: hidden;
     }
 
+    .pad-card {
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
     /* ==========================================================================
-       DYNAMIC ISLAND TOAST PILL (Top)
+       DYNAMIC ISLAND TOAST PILL
        ========================================================================== */
     .toast-pill {
       position: fixed;
       top: calc(var(--safe-top) + 10px);
       left: 50%;
-      transform: translate(-50%, -140%) scale(0.92);
+      transform: translate(-50%, -150%) scale(0.92);
       z-index: 120;
       display: flex;
       align-items: center;
       gap: 9px;
       padding: 9px 15px;
       border-radius: var(--radius-pill);
-      background: rgba(16, 18, 17, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: #141716;
       border: 1px solid var(--border-strong);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), var(--specular-top);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), var(--specular-top);
       color: var(--text-primary);
       font-size: 13px;
       font-weight: 500;
-      max-width: calc(100vw - 32px);
+      max-width: calc(100vw - 28px);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.34s var(--ease), opacity 0.22s ease;
+      transition: transform 0.32s var(--ease), opacity 0.2s ease;
     }
 
     .toast-pill.show {
@@ -206,12 +192,12 @@
       flex-shrink: 0;
     }
 
-    .toast-dot.danger { background: var(--danger); }
-    .toast-dot.success { background: var(--success); }
+    .toast-dot.danger { background: var(--coral); }
+    .toast-dot.amber  { background: var(--amber); }
 
     .toast-undo {
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
       border-radius: var(--radius-pill);
       padding: 4px 10px;
@@ -221,16 +207,14 @@
       margin-left: 4px;
     }
 
-    .toast-undo:active { transform: scale(0.95); }
-
     /* ==========================================================================
-       TOP BRAND HEADER & ACCOUNT SWITCHER
+       HEADER & MULTI-ACCOUNT SWITCHER
        ========================================================================== */
     .brand-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .brand-lockup {
@@ -240,17 +224,16 @@
     }
 
     .brand-logo {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       flex-shrink: 0;
     }
 
     .brand-name {
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
-      letter-spacing: 0.2em;
-      color: var(--text-primary);
+      letter-spacing: 0.22em;
     }
 
     .icon-btn {
@@ -268,24 +251,23 @@
     }
 
     .icon-btn:active {
-      transform: scale(0.93);
+      transform: scale(0.92);
       background: var(--surface-hover);
       color: var(--text-primary);
     }
 
-    /* Segmented / Pills Account Switcher */
     .account-switcher-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .account-pills {
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
       padding: 4px;
       border-radius: var(--radius-pill);
@@ -301,8 +283,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: var(--radius-pill);
       border: 1px solid transparent;
       background: transparent;
@@ -312,13 +294,11 @@
       font-family: var(--font-ui);
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s var(--ease);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
-    .acc-pill:active { transform: scale(0.96); }
-
     .acc-pill.active {
-      background: #1B1F1E;
+      background: #1C201F;
       border-color: rgba(255, 255, 255, 0.14);
       color: var(--text-primary);
       box-shadow: var(--specular-top);
@@ -331,50 +311,23 @@
       flex-shrink: 0;
     }
 
-    .acc-add-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s var(--ease);
-    }
-
-    .acc-add-btn:active {
-      transform: scale(0.92);
-      background: var(--surface-hover);
-      color: var(--text-primary);
-    }
-
     /* Demo Banner */
     .demo-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 10px 8px 13px;
-      margin-bottom: 14px;
+      padding: 8px 10px 8px 12px;
+      margin-bottom: 12px;
       border-radius: var(--radius-md);
-      background: rgba(var(--accent-rgb), 0.06);
+      background: rgba(var(--accent-rgb), 0.055);
       border: 1px solid rgba(var(--accent-rgb), 0.22);
       cursor: pointer;
-      transition: transform 0.15s var(--ease);
     }
-
-    .demo-banner:active { transform: scale(0.985); }
 
     .demo-banner-text {
       font-size: 12px;
       color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .demo-banner-cta {
@@ -392,77 +345,78 @@
        ========================================================================== */
     .view {
       display: none;
-      animation: fadeUp 0.24s var(--ease);
+      animation: fadeUp 0.22s var(--ease);
     }
 
     .view.active { display: block; }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
     /* ==========================================================================
-       TAB 1: DISPO HERO TITANIUM CARD
+       TAB 1 : DISPO — CARTE TITANE PRINCIPALE
        ========================================================================== */
     .hero-card {
-      padding: 20px 18px 16px;
-      margin-bottom: 14px;
+      padding: 18px 17px 14px;
+      margin-bottom: 12px;
     }
 
     .hero-top {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .hero-acc-name {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .hero-cycle-dates {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 2px;
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      background: rgba(var(--accent-rgb), 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.25);
     }
 
-    .recal-btn {
+    .status-badge.vigilance {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .status-badge.strict {
+      background: rgba(255, 90, 95, 0.14);
+      color: var(--coral);
+      border-color: rgba(255, 90, 95, 0.35);
+    }
+
+    .streak-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 11px;
+      padding: 4px 9px;
       border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 500;
-      font-family: var(--font-ui);
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, transform 0.15s var(--ease);
-    }
-
-    .recal-btn:active {
-      transform: scale(0.95);
-      background: var(--surface-hover);
-      color: var(--text-primary);
     }
 
     .hero-kicker {
       font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: var(--text-tertiary);
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .hero-balance {
@@ -474,33 +428,22 @@
       color: var(--text-primary);
       display: flex;
       align-items: baseline;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .hero-balance.negative { color: var(--danger); }
+    .hero-balance.negative { color: var(--coral); }
+    .hero-balance .dec { font-size: 24px; font-weight: 500; opacity: 0.52; }
+    .hero-balance .curr { font-size: 23px; font-weight: 500; opacity: 0.65; margin-left: 5px; }
 
-    .hero-balance .dec {
-      font-size: 25px;
-      font-weight: 500;
-      opacity: 0.5;
-    }
-
-    .hero-balance .curr {
-      font-size: 24px;
-      font-weight: 500;
-      opacity: 0.65;
-      margin-left: 5px;
-    }
-
-    .hero-daily-row {
+    .hero-meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
       font-size: 12.5px;
+      margin-bottom: 9px;
     }
 
-    .hero-daily-val {
+    .hero-daily {
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -510,61 +453,103 @@
       font-size: 12px;
     }
 
-    /* Fine Progress Bar */
     .progress-track {
-      position: relative;
       height: 5px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .progress-fill {
       height: 100%;
       border-radius: var(--radius-pill);
       background: linear-gradient(90deg, var(--accent) 0%, var(--accent-end) 100%);
-      transition: width 0.45s var(--ease), background 0.3s ease;
+      transition: width 0.4s var(--ease);
     }
 
-    .progress-fill.danger {
-      background: var(--danger);
-    }
+    .progress-fill.amber { background: var(--amber); }
+    .progress-fill.coral { background: var(--coral); }
 
-    /* Mini-Summary Row */
-    .hero-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 13px;
+    /* Expandable Exact Formula Breakdown */
+    .formula-toggle {
+      width: 100%;
+      background: none;
+      border: none;
       border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 10px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: var(--font-ui);
+      cursor: pointer;
     }
 
-    .summary-cell-label {
-      font-size: 11px;
-      color: var(--text-tertiary);
-      margin-bottom: 3px;
+    .formula-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
     }
 
-    .summary-cell-val {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 600;
+    .formula-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+
+    .formula-line:last-child {
+      margin-bottom: 0;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-primary);
+      font-weight: 600;
     }
 
-    /* ==========================================================================
-       QUICK ACTION BUTTONS (- Dépense / + Entrée)
-       ========================================================================== */
-    .action-grid {
+    /* Contextual "Sécuriser le reste du jour" Pill */
+    .secure-day-pill {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(var(--accent-rgb), 0.07);
+      border: 1px solid rgba(var(--accent-rgb), 0.24);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      font-family: var(--font-ui);
+      cursor: pointer;
+      transition: transform 0.15s var(--ease);
+    }
+
+    .secure-day-pill:active { transform: scale(0.98); }
+
+    .secure-day-cta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Quick Actions (2 big + 2 compact) */
+    .action-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 9px;
+      margin-bottom: 9px;
     }
 
     .action-btn {
-      height: 54px;
+      height: 52px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-hairline);
       background: var(--surface-titanium);
@@ -578,29 +563,77 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: transform 0.16s var(--ease), border-color 0.16s ease, background 0.16s ease;
+      transition: transform 0.14s var(--ease), border-color 0.14s ease;
     }
 
-    .action-btn:active {
-      transform: scale(0.96);
-      border-color: var(--border-strong);
+    .action-btn:active { transform: scale(0.96); border-color: var(--border-strong); }
+    .action-btn.expense .ico { color: var(--coral); }
+    .action-btn.income .ico  { color: var(--accent); }
+
+    .sub-action-btn {
+      height: 40px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
     }
 
-    .action-btn.expense .act-ico { color: #F87171; }
-    .action-btn.income .act-ico  { color: var(--accent); }
+    .sub-action-btn:active { background: var(--surface-hover); color: var(--text-primary); }
+
+    /* Compact Guardrails on Dispo */
+    .guardrail-mini {
+      padding: 12px 14px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .gr-row { margin-bottom: 9px; }
+    .gr-row:last-child { margin-bottom: 0; }
+
+    .gr-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .gr-track {
+      height: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .gr-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      transition: width 0.35s var(--ease);
+    }
+
+    .gr-fill.amber { background: var(--amber); }
+    .gr-fill.coral { background: var(--coral); }
 
     /* ==========================================================================
-       SECTIONS & LISTS
+       SECTIONS & LIST ROWS
        ========================================================================== */
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 18px 2px 9px;
+      margin: 16px 2px 8px;
     }
 
     .section-title {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -618,54 +651,41 @@
       padding: 2px 0;
     }
 
-    .date-label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin: 10px 4px 6px;
-    }
-
     .list-row {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
+      gap: 11px;
+      padding: 12px 14px;
     }
 
     .list-row + .list-row::before {
       content: "";
       position: absolute;
       top: 0;
-      left: 58px;
+      left: 14px;
       right: 14px;
       height: 1px;
       background: rgba(255, 255, 255, 0.06);
     }
 
-    .list-row.no-icon + .list-row.no-icon::before {
-      left: 14px;
-    }
-
     .row-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.07);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      font-size: 14px;
     }
 
-    .row-main {
-      flex: 1;
-      min-width: 0;
-    }
+    .row-main { flex: 1; min-width: 0; }
 
     .row-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       color: var(--text-primary);
       white-space: nowrap;
@@ -674,7 +694,7 @@
     }
 
     .row-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
       margin-top: 2px;
     }
@@ -688,11 +708,10 @@
 
     .row-amount {
       font-family: var(--font-display);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
     }
 
-    .row-amount.expense { color: var(--text-primary); }
     .row-amount.income { color: var(--accent); }
     .row-amount.adjustment { color: var(--text-secondary); }
 
@@ -701,33 +720,155 @@
       height: 26px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.045);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text-tertiary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      font-size: 12px;
     }
 
-    .del-btn:active {
-      background: rgba(239, 68, 68, 0.2);
-      color: var(--danger);
-      transform: scale(0.9);
-    }
+    .del-btn:active { background: rgba(255, 90, 95, 0.2); color: var(--coral); }
 
     .empty-state {
-      padding: 26px 16px;
+      padding: 22px 14px;
       text-align: center;
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       line-height: 1.5;
     }
 
     /* ==========================================================================
-       FORMS, BUTTONS, SWITCHES & SWATCHES
+       TAB 2 : ÉPARGNE (LIVRET, CAGNOTTES, ATTENTE 48H, ARRONDIS, STREAK)
        ========================================================================== */
-    .pad-card { padding: 16px; margin-bottom: 12px; }
+    .livret-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-titanium);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+    }
 
+    .livret-btn {
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .livret-btn:active { transform: scale(0.95); }
+
+    .goal-card {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .goal-card:last-child { border-bottom: none; }
+
+    .goal-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .mini-btn {
+      flex: 1;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: var(--font-ui);
+      cursor: pointer;
+    }
+
+    .mini-btn.accent {
+      background: rgba(var(--accent-rgb), 0.14);
+      border-color: rgba(var(--accent-rgb), 0.3);
+      color: var(--accent);
+    }
+
+    .mini-btn.danger {
+      color: var(--coral);
+    }
+
+    .mini-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* 14-day No-Spend Streak Strip */
+    .streak-strip {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .streak-cell {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--text-tertiary);
+    }
+
+    .streak-cell.nospend {
+      background: rgba(var(--accent-rgb), 0.22);
+      border-color: rgba(var(--accent-rgb), 0.45);
+      color: var(--accent);
+    }
+
+    .streak-cell.spent {
+      background: rgba(255, 90, 95, 0.16);
+      border-color: rgba(255, 90, 95, 0.25);
+      color: var(--coral);
+    }
+
+    .waiting-item {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .waiting-item:last-child { border-bottom: none; }
+
+    .countdown-tag {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+    }
+
+    .countdown-tag.unlocked {
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+      border-color: rgba(var(--accent-rgb), 0.3);
+    }
+
+    /* ==========================================================================
+       FORMS, BUTTONS, SWITCHES, SWATCHES
+       ========================================================================== */
     .form-group { margin-bottom: 12px; }
 
     .form-label {
@@ -737,7 +878,7 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .field-input {
@@ -746,74 +887,70 @@
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border-hairline);
-      padding: 0 13px;
+      padding: 0 12px;
       color: var(--text-primary);
       font-size: 15px;
       font-family: var(--font-ui);
       outline: none;
-      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
-    .field-input:focus {
-      border-color: var(--accent);
-      background: rgba(255, 255, 255, 0.065);
-    }
-
+    .field-input:focus { border-color: var(--accent); }
     .field-input::placeholder { color: var(--text-tertiary); }
 
     .row-2 {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 10px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 9px;
+    }
+
+    .row-2-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
     }
 
     .btn-primary {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border: none;
       border-radius: var(--radius-md);
       background: var(--accent);
       color: var(--accent-ink);
       font-family: var(--font-ui);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.15s var(--ease), opacity 0.15s ease;
     }
 
-    .btn-primary:active { transform: scale(0.97); opacity: 0.9; }
-    .btn-primary.danger { background: var(--danger); color: #FFFFFF; }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary.danger { background: var(--coral); color: #FFFFFF; }
 
     .btn-secondary {
       width: 100%;
-      height: 44px;
+      height: 42px;
       border-radius: var(--radius-md);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-hairline);
       color: var(--text-primary);
       font-family: var(--font-ui);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.15s var(--ease), background 0.15s ease;
     }
 
-    .btn-secondary:active { transform: scale(0.97); background: var(--surface-hover); }
-
-    /* iOS Switch */
     .ios-switch {
       position: relative;
       display: inline-block;
-      width: 46px;
-      height: 26px;
+      width: 44px;
+      height: 25px;
       flex-shrink: 0;
     }
 
@@ -823,7 +960,7 @@
       position: absolute;
       inset: 0;
       cursor: pointer;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       border-radius: var(--radius-pill);
       transition: background 0.2s ease;
     }
@@ -831,19 +968,42 @@
     .ios-slider::before {
       content: "";
       position: absolute;
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       left: 2px;
       bottom: 2px;
       background: #FFFFFF;
       border-radius: 50%;
-      transition: transform 0.22s var(--ease);
+      transition: transform 0.2s var(--ease);
     }
 
     .ios-switch input:checked + .ios-slider { background: var(--accent); }
-    .ios-switch input:checked + .ios-slider::before { transform: translateX(20px); background: var(--accent-ink); }
+    .ios-switch input:checked + .ios-slider::before { transform: translateX(19px); background: var(--accent-ink); }
 
-    /* Color Theme Swatches */
+    .seg-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .seg-pill {
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
     .swatch-grid {
       display: flex;
       flex-wrap: wrap;
@@ -851,112 +1011,51 @@
     }
 
     .swatch-btn {
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 2px solid transparent;
-      padding: 0;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s var(--ease);
-    }
-
-    .swatch-btn:active { transform: scale(0.9); }
-
-    .swatch-btn.selected {
-      border-color: #FFFFFF;
-      transform: scale(1.08);
-    }
-
-    /* Stats Bars & Filter Pills */
-    .stat-bar-row { margin-bottom: 12px; }
-    .stat-bar-row:last-child { margin-bottom: 0; }
-
-    .stat-bar-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 5px;
-    }
-
-    .stat-bar-track {
-      height: 6px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      overflow: hidden;
-    }
-
-    .stat-bar-fill {
-      height: 100%;
-      border-radius: var(--radius-pill);
-      transition: width 0.4s var(--ease);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: none;
-    }
-
-    .filter-row::-webkit-scrollbar { display: none; }
-
-    .filter-chip {
-      flex-shrink: 0;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 500;
       cursor: pointer;
     }
 
-    .filter-chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 600;
-    }
+    .swatch-btn.selected { border-color: #FFFFFF; transform: scale(1.1); }
 
     /* ==========================================================================
-       FLOATING SMOKED GLASS DOCK
+       FLOATING 4-TAB DOCK
        ========================================================================== */
     .dock-wrap {
       position: fixed;
-      bottom: calc(14px + var(--safe-bottom));
+      bottom: calc(12px + var(--safe-bottom));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 330px;
+      width: calc(100% - 28px);
+      max-width: 390px;
       z-index: 50;
     }
 
     .dock {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       padding: 5px;
       border-radius: var(--radius-pill);
-      background: rgba(16, 19, 18, 0.86);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      background: rgba(16, 19, 18, 0.90);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border-strong);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), var(--specular-top);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), var(--specular-top);
     }
 
     .dock-indicator {
       position: absolute;
       top: 5px;
       left: 5px;
-      width: calc((100% - 10px) / 3);
+      width: calc((100% - 10px) / 4);
       height: calc(100% - 10px);
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: transform 0.3s var(--ease);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      transition: transform 0.28s var(--ease);
       pointer-events: none;
     }
 
@@ -965,7 +1064,7 @@
       z-index: 2;
       background: none;
       border: none;
-      height: 48px;
+      height: 46px;
       border-radius: var(--radius-pill);
       color: var(--text-secondary);
       display: flex;
@@ -974,16 +1073,11 @@
       justify-content: center;
       gap: 3px;
       cursor: pointer;
-      transition: color 0.18s ease;
     }
 
     .dock-btn.active { color: var(--text-primary); }
     .dock-btn.active svg { color: var(--accent); }
-
-    .dock-label {
-      font-size: 10.5px;
-      font-weight: 600;
-    }
+    .dock-label { font-size: 10px; font-weight: 600; }
 
     /* ==========================================================================
        BOTTOM SHEETS & NUMPAD
@@ -992,21 +1086,18 @@
       position: fixed;
       inset: 0;
       z-index: 80;
-      background: rgba(5, 6, 6, 0.72);
+      background: rgba(5, 6, 6, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.22s ease;
       display: flex;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .sheet-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .sheet {
       width: 100%;
@@ -1015,18 +1106,18 @@
       overflow-y: auto;
       background: #121514;
       border-top: 1px solid var(--border-strong);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 10px 18px calc(22px + var(--safe-bottom));
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 10px 16px calc(22px + var(--safe-bottom));
       box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.65);
       transform: translateY(105%);
-      transition: transform 0.32s var(--ease);
+      transition: transform 0.3s var(--ease);
     }
 
     .sheet-backdrop.open .sheet { transform: translateY(0); }
 
     .sheet-grabber {
-      width: 38px;
+      width: 36px;
       height: 4px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.2);
@@ -1042,31 +1133,34 @@
 
     .sheet-title {
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       margin: 0;
     }
 
-    .amount-stage {
-      text-align: center;
-      padding: 4px 0 12px;
-    }
+    .amount-stage { text-align: center; padding: 2px 0 10px; }
 
     .amount-stage-val {
       font-family: var(--font-display);
-      font-size: 44px;
+      font-size: 42px;
       font-weight: 700;
       letter-spacing: -0.03em;
     }
 
-    .amount-stage-val.expense { color: var(--text-primary); }
-    .amount-stage-val.income  { color: var(--accent); }
+    .amount-stage-val.income { color: var(--accent); }
+
+    .roundup-preview {
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 18px;
+      margin-top: 2px;
+    }
 
     .cat-pills-row {
       display: flex;
       gap: 7px;
       overflow-x: auto;
-      padding: 2px 0 12px;
+      padding: 2px 0 10px;
       scrollbar-width: none;
     }
 
@@ -1074,12 +1168,12 @@
 
     .cat-pill {
       flex-shrink: 0;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: var(--radius-pill);
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border-hairline);
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
     }
@@ -1094,18 +1188,18 @@
     .numpad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 10px 0 14px;
+      gap: 7px;
+      margin: 10px 0 12px;
     }
 
     .num-key {
-      height: 50px;
+      height: 48px;
       border-radius: 12px;
       border: 1px solid var(--border-hairline);
       background: rgba(255, 255, 255, 0.045);
       color: var(--text-primary);
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 500;
       cursor: pointer;
       display: flex;
@@ -1113,23 +1207,16 @@
       justify-content: center;
     }
 
-    .num-key:active {
-      background: rgba(255, 255, 255, 0.14);
-      transform: scale(0.95);
-    }
-
-    .num-key.ghost {
-      background: rgba(255, 255, 255, 0.02);
-      color: var(--text-secondary);
-    }
+    .num-key:active { background: rgba(255, 255, 255, 0.14); transform: scale(0.96); }
+    .num-key.ghost { background: rgba(255, 255, 255, 0.02); color: var(--text-secondary); }
 
     .calc-preview {
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      font-size: 13px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
     }
 
     .calc-line {
@@ -1141,7 +1228,7 @@
 
     .calc-line:last-child {
       margin-bottom: 0;
-      padding-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid var(--border-hairline);
       color: var(--text-primary);
       font-weight: 600;
@@ -1149,13 +1236,10 @@
 
     .hidden { display: none !important; }
     .mt-2 { margin-top: 8px; }
-    .text-muted { color: var(--text-secondary); font-size: 13px; line-height: 1.48; }
+    .text-muted { color: var(--text-secondary); font-size: 12.5px; line-height: 1.48; }
   </style>
 </head>
 <body>
-
-  <!-- Extremely discreet ambient tint (max opacity 0.06) -->
-  <div class="ambient-tint" aria-hidden="true"></div>
 
   <!-- Dynamic Island Toast Pill -->
   <div id="toastPill" class="toast-pill" role="status" aria-live="polite">
@@ -1167,7 +1251,7 @@
   <!-- Main Mobile Shell -->
   <main class="app-shell">
 
-    <!-- Top Brand Header with Exact KOVA SVG Logo -->
+    <!-- Brand Header with Exact KOVA SVG Logo -->
     <header class="brand-bar">
       <div class="brand-lockup">
         <svg class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo KOVA">
@@ -1196,113 +1280,206 @@
       </button>
     </header>
 
-    <!-- Isolated Multi-Account Switcher -->
+    <!-- Isolated Multi-Account Segmented Switcher -->
     <div class="account-switcher-wrap">
       <div id="accountPills" class="account-pills" role="tablist" aria-label="Comptes"></div>
-      <button class="acc-add-btn" onclick="openAccountFormSheet()" aria-label="Ajouter un compte" title="Ajouter un compte">
+      <button class="icon-btn" style="width:38px; height:38px; flex-shrink:0;" onclick="openAccountFormSheet()" aria-label="Nouveau compte" title="Nouveau compte">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
         </svg>
       </button>
     </div>
 
-    <!-- Discreet Demo Banner (per active account) -->
+    <!-- Demo Banner -->
     <div id="demoBanner" class="demo-banner hidden" onclick="openRealModeSheet()">
-      <div class="demo-banner-text">
-        <span>Données démo sur ce compte</span>
-      </div>
-      <span class="demo-banner-cta">Passer en réel</span>
+      <span class="demo-banner-text">Mode démo · Passe à ta vraie bourse / solde</span>
+      <span class="demo-banner-cta">Configurer</span>
     </div>
 
     <!-- ====================================================================
-         VIEW 1 : DISPO
+         ONGLET 1 : DISPO
          ==================================================================== -->
     <section id="view-dispo" class="view active">
-      <!-- Matte Titanium Hero Card -->
-      <div class="titanium-card hero-card">
+      <!-- Carte Titane Principale -->
+      <div id="heroCard" class="titanium-card hero-card">
         <div class="hero-top">
-          <div>
-            <div class="hero-acc-name">
-              <span id="heroAccDot" class="acc-dot"></span>
-              <span id="heroAccName">Bourse</span>
-            </div>
-            <div id="heroCycleDates" class="hero-cycle-dates">8 déc. → 7 jan.</div>
-          </div>
-          <button class="recal-btn" onclick="openRecalSheet()">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
-            </svg>
-            Recalibrer
-          </button>
+          <span id="statusBadge" class="status-badge">Serein</span>
+          <span id="streakBadge" class="streak-badge tabular">0 j sans dépense</span>
         </div>
 
-        <div class="hero-kicker">Vrai dispo</div>
+        <div class="hero-kicker">Vrai dispo · <span id="heroAccLabel">Bourse</span></div>
         <div id="heroBalance" class="hero-balance tabular">
           <span id="heroInt">0</span><span id="heroDec" class="dec">,00</span><span class="curr">€</span>
         </div>
 
-        <div class="hero-daily-row tabular">
-          <span id="heroDailyVal" class="hero-daily-val">0,00 € / jour</span>
+        <div class="hero-meta-row tabular">
+          <span id="heroDaily" class="hero-daily">0,00 € / jour</span>
           <span id="heroCountdown" class="hero-countdown">J-0 avant le 8</span>
         </div>
 
         <div class="progress-track">
-          <div id="heroProgressFill" class="progress-fill" style="width: 100%;"></div>
+          <div id="heroProgress" class="progress-fill" style="width:100%;"></div>
         </div>
 
-        <div class="hero-summary tabular">
-          <div>
-            <div class="summary-cell-label">Budget</div>
-            <div id="sumBudget" class="summary-cell-val">0 €</div>
-          </div>
-          <div>
-            <div class="summary-cell-label">Fixes</div>
-            <div id="sumFixes" class="summary-cell-val">− 0 €</div>
-          </div>
-          <div>
-            <div class="summary-cell-label">Dépensé</div>
-            <div id="sumSpent" class="summary-cell-val">0 €</div>
-          </div>
-        </div>
+        <!-- Détail dépliable du calcul exact -->
+        <button class="formula-toggle" onclick="toggleFormula()">
+          <span id="formulaSummary">Cycle du 8 · Détail du calcul</span>
+          <span id="formulaChevron">▾</span>
+        </button>
+        <div id="formulaBox" class="formula-box tabular hidden"></div>
       </div>
 
-      <!-- Quick Actions -->
-      <div class="action-grid">
+      <!-- Pilule contextuelle : Sécuriser le reste du jour -->
+      <button id="secureDayPill" class="secure-day-pill hidden" onclick="secureRemainingToday()">
+        <span id="secureDayLabel">Reste non dépensé aujourd'hui</span>
+        <span id="secureDayCta" class="secure-day-cta">Sécuriser +0,00 €</span>
+      </button>
+
+      <!-- 2 gros boutons rapides -->
+      <div class="action-grid-2">
         <button class="action-btn expense" onclick="openTxSheet('expense')">
-          <svg class="act-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-          Dépense
+          <span class="ico">−</span> Dépense
         </button>
         <button class="action-btn income" onclick="openTxSheet('income')">
-          <svg class="act-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-          Entrée
+          <span class="ico">+</span> Entrée
         </button>
       </div>
 
-      <!-- Recent Activity -->
+      <!-- 2 boutons compacts : Simuler & Recalibrer -->
+      <div class="action-grid-2" style="margin-bottom:4px;">
+        <button class="sub-action-btn" onclick="openSimulatorSheet()">
+          ⏱ Simuler un achat
+        </button>
+        <button class="sub-action-btn" onclick="openRecalSheet()">
+          ↻ Recalibrer banque
+        </button>
+      </div>
+
+      <!-- Micro-barre Garde-fous (Catégories plafonnées) -->
+      <div id="dispoGuardrails" class="panel guardrail-mini hidden"></div>
+
+      <!-- 5 derniers mouvements -->
       <div class="section-head">
         <span class="section-title">Derniers mouvements</span>
         <button id="toggleAllTxBtn" class="link-btn hidden" onclick="toggleShowAllTx()">Tout voir</button>
       </div>
-      <div id="txListContainer"></div>
+      <div id="dispoTxList" class="panel"></div>
     </section>
 
     <!-- ====================================================================
-         VIEW 2 : FIXES
+         ONGLET 2 : ÉPARGNE (Les 6 armes étudiantes)
+         ==================================================================== -->
+    <section id="view-epargne" class="view">
+      <!-- Rappel virement livret -->
+      <div id="livretBanner" class="livret-banner">
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary);">À virer vers ton livret</div>
+          <div id="pendingTransferVal" class="font-display tabular" style="font-size:20px; font-weight:700; color:var(--accent); margin-top:2px;">0,00 €</div>
+        </div>
+        <button id="markTransferredBtn" class="livret-btn" onclick="markLivretTransferred()">Viré ✓</button>
+      </div>
+
+      <!-- A) Épargne auto "Paye-toi en premier" -->
+      <div class="section-head"><span class="section-title">Paye-toi en premier (Début de cycle)</span></div>
+      <div class="panel pad-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <div class="row-title">Épargne auto pré-déduite</div>
+            <div class="row-sub">Retirée du Vrai dispo dès le début du cycle</div>
+          </div>
+          <label class="ios-switch">
+            <input id="autoSaveToggle" type="checkbox" onchange="saveAutoSaveConfig()" />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input id="autoSaveInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="40" />
+          <button class="btn-primary" style="width:auto; padding:0 16px; height:44px;" onclick="saveAutoSaveConfig()">OK</button>
+        </div>
+      </div>
+
+      <!-- A) Objectifs / Cagnottes -->
+      <div class="section-head">
+        <span class="section-title">Objectifs &amp; Cagnottes (<span id="totalGoalsVal">0 €</span>)</span>
+        <button class="link-btn" onclick="openGoalSheet()">+ Objectif</button>
+      </div>
+      <div id="goalsList" class="panel" style="margin-bottom:12px;"></div>
+
+      <!-- D) Arrondi automatique & Restes sécurisés -->
+      <div class="section-head"><span class="section-title">Tirelire Arrondis &amp; Restes du jour</span></div>
+      <div class="panel pad-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <div class="row-title">Arrondi automatique</div>
+            <div class="row-sub">Micro-épargne sur chaque dépense</div>
+          </div>
+          <label class="ios-switch">
+            <input id="roundupToggle" type="checkbox" onchange="saveRoundupConfig()" />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+        <div class="row-2-eq" style="margin-bottom:12px;">
+          <button id="step1Btn" class="seg-pill" onclick="setRoundupStep(100)">Palier 1 €</button>
+          <button id="step2Btn" class="seg-pill" onclick="setRoundupStep(200)">Palier 2 €</button>
+        </div>
+        <div class="calc-preview tabular" style="margin-bottom:10px;">
+          <div class="calc-line"><span>Tirelire Arrondis</span><span id="roundupPotVal">0,00 €</span></div>
+          <div class="calc-line"><span>Restes du jour sécurisés</span><span id="securedDailyVal">0,00 €</span></div>
+        </div>
+        <div class="row-2-eq">
+          <button class="mini-btn accent" onclick="openMovePotToGoalSheet()">→ Vers une cagnotte</button>
+          <button class="mini-btn danger" onclick="confirmBreakPots()">Casser (urgence)</button>
+        </div>
+      </div>
+
+      <!-- B) Simulateur + Liste d'attente 24/48/72h -->
+      <div class="section-head">
+        <span class="section-title">Liste d'attente · Argent sauvé : <span id="savedMoneyBadge" style="color:var(--accent);">0 €</span></span>
+        <button class="link-btn" onclick="openSimulatorSheet()">+ Simuler</button>
+      </div>
+      <div id="waitingList" class="panel" style="margin-bottom:12px;"></div>
+
+      <!-- E) Plafonds par catégorie (Garde-fous) -->
+      <div class="section-head">
+        <span class="section-title">Plafonds par catégorie (Garde-fous)</span>
+      </div>
+      <div id="capsList" class="panel" style="margin-bottom:12px;"></div>
+
+      <!-- F) Frise 14 jours sans dépense + Seuil survie -->
+      <div class="section-head"><span class="section-title">Jours sans dépense &amp; Seuil survie</span></div>
+      <div class="panel pad-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div class="row-title">Série en cours : <span id="streakCurrentTxt" style="color:var(--accent);">0 j</span></div>
+            <div id="streakCycleTxt" class="row-sub">0 jours à 0 € sur ce cycle</div>
+          </div>
+          <span style="font-size:11px; color:var(--text-tertiary);">14 derniers jours</span>
+        </div>
+        <div id="streakStrip" class="streak-strip"></div>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.07);">
+          <label class="form-label" for="survivalInput">Seuil Mode Strict / Survie (€ / jour)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="survivalInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="6" />
+            <button class="btn-primary" style="width:auto; padding:0 16px; height:44px;" onclick="saveSurvivalThreshold()">OK</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ONGLET 3 : FIXES
          ==================================================================== -->
     <section id="view-fixes" class="view">
-      <div class="glass-panel pad-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <span class="section-title">Revenu mensuel · <span id="fixesAccLabel">Bourse</span></span>
-          <span id="fixesBadgeTotal" class="tabular" style="font-size:12px; color:var(--text-secondary);">− 0 € fixes</span>
+      <div class="panel pad-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="section-title">Base mensuelle · <span id="fixesAccName">Bourse</span></span>
+          <span id="fixesTotalBadge" class="tabular" style="font-size:12px; color:var(--text-secondary);">− 0 € fixes</span>
         </div>
         <div class="row-2">
           <div class="form-group">
-            <label class="form-label" for="budgetInput">Budget / Bourse (€)</label>
-            <input id="budgetInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="450" />
+            <label class="form-label" for="budgetInput">Bourse / Revenu (€)</label>
+            <input id="budgetInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="550" />
           </div>
           <div class="form-group">
             <label class="form-label" for="payDayInput">Jour (1-28)</label>
@@ -1316,61 +1493,51 @@
         <span class="section-title">Charges fixes pré-déduites</span>
         <button class="link-btn" onclick="openFixedSheet()">+ Ajouter</button>
       </div>
-      <div id="fixedListContainer" class="glass-panel"></div>
-
+      <div id="fixedList" class="panel"></div>
       <button class="btn-secondary mt-2" onclick="openFixedSheet()">+ Ajouter une charge fixe</button>
     </section>
 
     <!-- ====================================================================
-         VIEW 3 : STATS & COMPTE
+         ONGLET 4 : STATS
          ==================================================================== -->
     <section id="view-stats" class="view">
-      <!-- Pace -->
-      <div class="glass-panel pad-card">
-        <span class="section-title" style="display:block; margin-bottom:12px;">Rythme du cycle</span>
-        <div class="row-2 tabular">
-          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-hairline); border-radius:12px; padding:11px 12px;">
-            <div style="font-size:11px; color:var(--text-tertiary); margin-bottom:3px;">Moyenne dépensée / j</div>
-            <div id="statAvgDay" class="font-display" style="font-size:16px; font-weight:600;">0,00 €</div>
-          </div>
-          <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border-hairline); border-radius:12px; padding:11px 12px;">
-            <div style="font-size:11px; color:var(--text-tertiary); margin-bottom:3px;">Budget restant / j</div>
-            <div id="statTargetDay" class="font-display" style="font-size:16px; font-weight:600;">0,00 €</div>
-          </div>
+      <!-- Bloc dédié : Fuites Bouffe & Sorties -->
+      <div class="titanium-card pad-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span class="section-title" style="color:var(--accent);">Fuites Bouffe &amp; Sorties</span>
+          <span id="leaksPctBadge" class="tabular" style="font-size:12px; font-weight:600; color:var(--text-secondary);">0 % du budget</span>
         </div>
+        <div id="leaksTotalVal" class="font-display tabular" style="font-size:30px; font-weight:700; margin-bottom:4px;">0,00 €</div>
+        <div id="leaksSubVal" class="text-muted tabular" style="margin-bottom:10px;">Moyenne : 0,00 € / jour · Courses/Jour + Resto/Bouffe + Sorties/Couple</div>
+        <div class="gr-track"><div id="leaksBarFill" class="gr-fill" style="width:0%;"></div></div>
       </div>
 
-      <!-- Category Breakdown -->
-      <div class="section-head"><span class="section-title">Répartition par catégorie</span></div>
-      <div id="statsCatContainer" class="glass-panel pad-card"></div>
+      <!-- Répartition par catégorie -->
+      <div class="section-head"><span class="section-title">Dépenses par catégorie</span></div>
+      <div id="statsCatCard" class="panel pad-card"></div>
 
-      <!-- Filterable History -->
-      <div class="section-head"><span class="section-title">Historique filtrable</span></div>
-      <div id="statsFilterRow" class="filter-row"></div>
-      <div id="statsHistoryContainer" class="glass-panel"></div>
-
-      <!-- Active Account Customization -->
+      <!-- Personnalisation compte actif -->
       <div class="section-head"><span class="section-title">Personnaliser ce compte</span></div>
-      <div class="glass-panel pad-card">
+      <div class="panel pad-card">
         <div class="form-group">
           <label class="form-label" for="renameAccInput">Nom du compte</label>
           <div style="display:flex; gap:8px;">
-            <input id="renameAccInput" class="field-input" type="text" maxlength="22" placeholder="Nom du compte" />
+            <input id="renameAccInput" class="field-input" type="text" maxlength="22" />
             <button class="btn-primary" style="width:auto; padding:0 16px; height:44px;" onclick="renameActiveAccount()">OK</button>
           </div>
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">Thème couleur du compte</label>
+          <label class="form-label">Thème couleur</label>
           <div id="activeThemeSwatches" class="swatch-grid"></div>
         </div>
       </div>
 
-      <!-- Preferences & Strictly Separate Backup -->
-      <div class="section-head"><span class="section-title">Sauvegarde de ce compte & Outils</span></div>
-      <div class="glass-panel">
-        <div class="list-row no-icon">
+      <!-- Outils & Sauvegarde strictement séparée par compte -->
+      <div class="section-head"><span class="section-title">Sauvegarde de ce compte &amp; Réglages</span></div>
+      <div class="panel">
+        <div class="list-row">
           <div class="row-main">
-            <div class="row-title">Retour sonore tactile Taptic</div>
+            <div class="row-title">Son tactile Taptic</div>
             <div class="row-sub">Clic discret sur les touches</div>
           </div>
           <label class="ios-switch">
@@ -1378,64 +1545,69 @@
             <span class="ios-slider"></span>
           </label>
         </div>
-        <div class="list-row no-icon" style="cursor:pointer;" onclick="exportActiveAccountJSON()">
+        <div class="list-row" style="cursor:pointer;" onclick="exportActiveAccountJSON()">
           <div class="row-main">
             <div class="row-title">Exporter ce compte (JSON)</div>
-            <div id="exportSubLabel" class="row-sub">Uniquement ce compte · kova-bourse.json</div>
+            <div id="exportFileSub" class="row-sub">Uniquement ce compte</div>
           </div>
         </div>
-        <div class="list-row no-icon" style="cursor:pointer;" onclick="triggerImport('replace')">
+        <div class="list-row" style="cursor:pointer;" onclick="triggerImport('replace')">
           <div class="row-main">
-            <div class="row-title">Importer un JSON dans ce compte</div>
-            <div class="row-sub">Remplace uniquement les données de ce compte</div>
+            <div class="row-title">Importer JSON dans ce compte</div>
+            <div class="row-sub">Remplace uniquement ce compte</div>
           </div>
         </div>
-        <div class="list-row no-icon" style="cursor:pointer;" onclick="triggerImport('new')">
+        <div class="list-row" style="cursor:pointer;" onclick="triggerImport('new')">
           <div class="row-main">
-            <div class="row-title">Importer comme nouveau compte séparé</div>
-            <div class="row-sub">Ajoute un compte indépendant depuis un JSON</div>
+            <div class="row-title">Importer comme nouveau compte</div>
+            <div class="row-sub">Ajoute un compte 100 % indépendant</div>
           </div>
         </div>
-        <div class="list-row no-icon" style="cursor:pointer;" onclick="downloadKovaIconSVG()">
+        <div class="list-row" style="cursor:pointer;" onclick="downloadKovaIconSVG()">
           <div class="row-main">
             <div class="row-title">Télécharger kova-icon.svg</div>
             <div class="row-sub">Icône vectorielle KOVA Obsidian &amp; Volt</div>
           </div>
         </div>
-        <div class="list-row no-icon" style="cursor:pointer;" onclick="confirmResetCycle()">
+        <div class="list-row" style="cursor:pointer;" onclick="confirmResetCycle()">
           <div class="row-main">
             <div class="row-title" style="color:var(--accent);">Démarrer un nouveau cycle</div>
             <div class="row-sub">Remet les mouvements de ce compte à zéro</div>
           </div>
         </div>
       </div>
-
       <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" onchange="handleImportJSON(event)" />
     </section>
 
   </main>
 
   <!-- ======================================================================
-       FLOATING SMOKED GLASS DOCK
+       DOCK FLOTTANT 4 ONGLETS (Dispo / Épargne / Fixes / Stats)
        ====================================================================== -->
-  <nav class="dock-wrap" aria-label="Navigation principale">
+  <nav class="dock-wrap" aria-label="Navigation">
     <div class="dock">
       <div id="dockIndicator" class="dock-indicator"></div>
       <button class="dock-btn active" data-tab="dispo" onclick="switchTab('dispo', 0)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/>
         </svg>
         <span class="dock-label">Dispo</span>
       </button>
-      <button class="dock-btn" data-tab="fixes" onclick="switchTab('fixes', 1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="dock-btn" data-tab="epargne" onclick="switchTab('epargne', 1)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>
+        </svg>
+        <span class="dock-label">Épargne</span>
+      </button>
+      <button class="dock-btn" data-tab="fixes" onclick="switchTab('fixes', 2)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/>
           <circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>
         </svg>
         <span class="dock-label">Fixes</span>
       </button>
-      <button class="dock-btn" data-tab="stats" onclick="switchTab('stats', 2)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="dock-btn" data-tab="stats" onclick="switchTab('stats', 3)">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/>
         </svg>
         <span class="dock-label">Stats</span>
@@ -1444,20 +1616,21 @@
   </nav>
 
   <!-- ======================================================================
-       SHEET 1 : TRANSACTION (NUMPAD)
+       SHEET 1 : TRANSACTION (PAVÉ NUMÉRIQUE + APERÇU ARRONDI)
        ====================================================================== -->
   <div id="txSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'txSheet')">
     <div class="sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
         <h2 id="txSheetTitle" class="sheet-title">Nouvelle dépense</h2>
-        <button class="icon-btn" onclick="closeSheet('txSheet')" aria-label="Fermer">✕</button>
+        <button class="icon-btn" onclick="closeSheet('txSheet')">✕</button>
       </div>
       <div class="amount-stage">
-        <div id="numpadDisplay" class="amount-stage-val tabular expense">0,00 €</div>
+        <div id="numpadDisplay" class="amount-stage-val tabular">0,00 €</div>
+        <div id="roundupPreview" class="roundup-preview tabular"></div>
       </div>
       <div id="txCatPills" class="cat-pills-row"></div>
-      <input id="txNoteInput" class="field-input" style="height:40px; font-size:14px;" type="text" maxlength="36" placeholder="Note optionnelle (ex : Courses, Essence...)" />
+      <input id="txNoteInput" class="field-input" style="height:40px; font-size:13.5px;" type="text" maxlength="36" placeholder="Note optionnelle (ex : Lidl, Tacos avec ma copine...)" />
       <div class="numpad">
         <button class="num-key" onclick="numPress('1')">1</button>
         <button class="num-key" onclick="numPress('2')">2</button>
@@ -1470,47 +1643,135 @@
         <button class="num-key" onclick="numPress('9')">9</button>
         <button class="num-key ghost" onclick="numPress(',')">,</button>
         <button class="num-key" onclick="numPress('0')">0</button>
-        <button class="num-key ghost" onclick="numPress('back')" aria-label="Effacer">⌫</button>
+        <button class="num-key ghost" onclick="numPress('back')">⌫</button>
       </div>
       <button id="txSubmitBtn" class="btn-primary" onclick="submitTx()">Valider</button>
     </div>
   </div>
 
   <!-- ======================================================================
-       SHEET 2 : RECALIBRER
+       SHEET 2 : SIMULATEUR "JE PEUX ME L'ACHETER ?" + ATTENTE 24/48/72H
+       ====================================================================== -->
+  <div id="simSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'simSheet')">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Je peux me l'acheter ?</h2>
+        <button class="icon-btn" onclick="closeSheet('simSheet')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="simNameInput">Article / Envie</label>
+        <input id="simNameInput" class="field-input" type="text" maxlength="32" placeholder="Ex : Paire de baskets, Resto..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="simPriceInput">Prix (€)</label>
+        <input id="simPriceInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex : 45" oninput="updateSimPreview()" />
+      </div>
+      <div class="calc-preview tabular">
+        <div class="calc-line"><span>Vrai dispo après achat</span><span id="simAfterDispo">--</span></div>
+        <div class="calc-line"><span>Impact budget / jour</span><span id="simDailyImpact">--</span></div>
+        <div class="calc-line"><span>Coût en jours de budget</span><span id="simDaysCost" style="color:var(--amber);">--</span></div>
+      </div>
+      <label class="form-label">Délai de réflexion verrouillé</label>
+      <div class="seg-pills">
+        <button id="delay24Btn" class="seg-pill" onclick="setSimDelay(24)">24 h</button>
+        <button id="delay48Btn" class="seg-pill active" onclick="setSimDelay(48)">48 h</button>
+        <button id="delay72Btn" class="seg-pill" onclick="setSimDelay(72)">72 h</button>
+      </div>
+      <button class="btn-primary" onclick="addWaitingItem()">Mettre en attente</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SHEET 3 : RECALIBRER BANQUE
        ====================================================================== -->
   <div id="recalSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'recalSheet')">
     <div class="sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
-        <h2 class="sheet-title">Recalibrer ce compte</h2>
-        <button class="icon-btn" onclick="closeSheet('recalSheet')" aria-label="Fermer">✕</button>
+        <h2 class="sheet-title">Recalibrer avec la banque</h2>
+        <button class="icon-btn" onclick="closeSheet('recalSheet')">✕</button>
       </div>
-      <p class="text-muted" style="margin-top:0; margin-bottom:14px;">
-        Tape le solde exact affiché sur ta banque pour ce compte. KOVA ajoute une ligne « Recalibrage » pour s'aligner proprement.
+      <p class="text-muted" style="margin-top:0; margin-bottom:12px;">
+        Tape le solde exact de ton appli bancaire (hors épargne virtuelle déjà isolée dans KOVA).
       </p>
       <div class="form-group">
-        <label class="form-label" for="recalInput">Solde exact sur ta banque (€)</label>
-        <input id="recalInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex : 284,50" oninput="updateRecalPreview()" />
+        <label class="form-label" for="recalInput">Solde exact affiché (€)</label>
+        <input id="recalInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex : 340,50" oninput="updateRecalPreview()" />
       </div>
       <div class="calc-preview tabular">
         <div class="calc-line"><span>Vrai dispo actuel</span><span id="recalCurrVal">0,00 €</span></div>
-        <div class="calc-line"><span>Solde cible</span><span id="recalTargetVal">--</span></div>
-        <div class="calc-line"><span>Ajustement</span><span id="recalDiffVal" style="color:var(--accent);">--</span></div>
+        <div class="calc-line"><span>Ajustement appliqué</span><span id="recalDiffVal" style="color:var(--accent);">--</span></div>
       </div>
       <button class="btn-primary" onclick="applyRecalibration()">Appliquer le recalibrage</button>
     </div>
   </div>
 
   <!-- ======================================================================
-       SHEET 3 : CHARGE FIXE
+       SHEET 4 : OBJECTIF / CAGNOTTE
+       ====================================================================== -->
+  <div id="goalSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'goalSheet')">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Nouvel objectif / cagnotte</h2>
+        <button class="icon-btn" onclick="closeSheet('goalSheet')">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="goalNameInput">Nom</label>
+        <input id="goalNameInput" class="field-input" type="text" maxlength="26" placeholder="Ex : Vacances, Imprévu, PC..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="goalTargetInput">Objectif cible (€)</label>
+        <input id="goalTargetInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex : 200" />
+      </div>
+      <button class="btn-primary" onclick="saveNewGoal()">Créer la cagnotte</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SHEET 5 : ALIMENTER UNE CAGNOTTE
+       ====================================================================== -->
+  <div id="fundGoalSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'fundGoalSheet')">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 id="fundGoalTitle" class="sheet-title">Alimenter</h2>
+        <button class="icon-btn" onclick="closeSheet('fundGoalSheet')">✕</button>
+      </div>
+      <input id="fundGoalId" type="hidden" />
+      <div class="form-group">
+        <label class="form-label" for="fundGoalAmt">Montant à mettre de côté (€)</label>
+        <input id="fundGoalAmt" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex : 20" />
+      </div>
+      <button class="btn-primary" onclick="confirmFundGoal()">Alimenter depuis le Vrai dispo</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SHEET 6 : TRANSFÉRER TIRELIRE VERS CAGNOTTE
+       ====================================================================== -->
+  <div id="movePotSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'movePotSheet')">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title">Affecter la tirelire</h2>
+        <button class="icon-btn" onclick="closeSheet('movePotSheet')">✕</button>
+      </div>
+      <p id="movePotDesc" class="text-muted" style="margin-top:0; margin-bottom:12px;"></p>
+      <div id="movePotGoalsList" class="panel"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       SHEET 7 : CHARGE FIXE & PLAFOND CATÉGORIE
        ====================================================================== -->
   <div id="fixedSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'fixedSheet')">
     <div class="sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
         <h2 id="fixedSheetTitle" class="sheet-title">Nouvelle charge fixe</h2>
-        <button class="icon-btn" onclick="closeSheet('fixedSheet')" aria-label="Fermer">✕</button>
+        <button class="icon-btn" onclick="closeSheet('fixedSheet')">✕</button>
       </div>
       <input id="fixedEditId" type="hidden" />
       <div class="form-group">
@@ -1522,42 +1783,55 @@
         <input id="fixedAmtInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex : 15,99" />
       </div>
       <button class="btn-primary" onclick="saveFixedCharge()">Enregistrer</button>
-      <button id="fixedDeleteBtn" class="btn-secondary mt-2 hidden" style="color:var(--danger);" onclick="deleteFixedCharge()">Supprimer</button>
+      <button id="fixedDeleteBtn" class="btn-secondary mt-2 hidden" style="color:var(--coral);" onclick="deleteFixedCharge()">Supprimer</button>
+    </div>
+  </div>
+
+  <div id="capSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'capSheet')">
+    <div class="sheet">
+      <div class="sheet-grabber"></div>
+      <div class="sheet-header">
+        <h2 id="capSheetTitle" class="sheet-title">Plafond mensuel</h2>
+        <button class="icon-btn" onclick="closeSheet('capSheet')">✕</button>
+      </div>
+      <input id="capCatKey" type="hidden" />
+      <div class="form-group">
+        <label class="form-label" for="capAmtInput">Plafond (€ / cycle, 0 = désactivé)</label>
+        <input id="capAmtInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex : 120" />
+      </div>
+      <button class="btn-primary" onclick="saveCategoryCap()">Enregistrer le plafond</button>
     </div>
   </div>
 
   <!-- ======================================================================
-       SHEET 4 : GESTION DES COMPTES
+       SHEET 8 : GESTION DES COMPTES & FORMULAIRE COMPTE
        ====================================================================== -->
   <div id="accountsSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'accountsSheet')">
     <div class="sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
         <h2 class="sheet-title">Mes comptes</h2>
-        <button class="icon-btn" onclick="closeSheet('accountsSheet')" aria-label="Fermer">✕</button>
+        <button class="icon-btn" onclick="closeSheet('accountsSheet')">✕</button>
       </div>
       <p class="text-muted" style="margin-top:0; margin-bottom:12px;">
-        Chaque compte est 100 % indépendant (aucun lien ni calcul commun).
+        Chaque compte est 100 % cloisonné (aucun lien ni calcul partagé).
       </p>
-      <div id="accountsManageList" class="glass-panel" style="margin-bottom:12px;"></div>
-      <button class="btn-primary" onclick="closeSheet('accountsSheet'); openAccountFormSheet();">+ Créer un nouveau compte</button>
+      <div id="accountsManageList" class="panel" style="margin-bottom:12px;"></div>
+      <button class="btn-primary" onclick="closeSheet('accountsSheet'); openAccountFormSheet();">+ Créer un compte</button>
     </div>
   </div>
 
-  <!-- ======================================================================
-       SHEET 5 : CRÉER / MODIFIER UN COMPTE
-       ====================================================================== -->
   <div id="accountFormSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'accountFormSheet')">
     <div class="sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
         <h2 id="accFormTitle" class="sheet-title">Nouveau compte</h2>
-        <button class="icon-btn" onclick="closeSheet('accountFormSheet')" aria-label="Fermer">✕</button>
+        <button class="icon-btn" onclick="closeSheet('accountFormSheet')">✕</button>
       </div>
       <input id="accEditId" type="hidden" />
       <div class="form-group">
         <label class="form-label" for="accNameInput">Nom du compte</label>
-        <input id="accNameInput" class="field-input" type="text" maxlength="22" placeholder="Ex : Bourse, Perso, Épargne..." />
+        <input id="accNameInput" class="field-input" type="text" maxlength="22" placeholder="Ex : Bourse, Perso..." />
       </div>
       <div class="row-2">
         <div class="form-group">
@@ -1565,7 +1839,7 @@
           <input id="accBudgetInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="300" />
         </div>
         <div class="form-group">
-          <label class="form-label" for="accPayDayInput">Jour versement</label>
+          <label class="form-label" for="accPayDayInput">Jour cycle</label>
           <input id="accPayDayInput" class="field-input tabular" type="number" min="1" max="28" value="1" />
         </div>
       </div>
@@ -1573,28 +1847,28 @@
         <label class="form-label">Thème couleur</label>
         <div id="accFormSwatches" class="swatch-grid"></div>
       </div>
-      <button class="btn-primary" onclick="saveAccountForm()">Enregistrer le compte</button>
-      <button id="accDeleteBtn" class="btn-secondary mt-2 hidden" style="color:var(--danger);" onclick="confirmDeleteAccount()">Supprimer ce compte</button>
+      <button class="btn-primary" onclick="saveAccountForm()">Enregistrer</button>
+      <button id="accDeleteBtn" class="btn-secondary mt-2 hidden" style="color:var(--coral);" onclick="confirmDeleteAccount()">Supprimer ce compte</button>
     </div>
   </div>
 
   <!-- ======================================================================
-       SHEET 6 : PASSER EN MODE RÉEL (COMPTE ACTIF)
+       SHEET 9 : MODE RÉEL & CONFIRMATION INLINE
        ====================================================================== -->
   <div id="realModeSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'realModeSheet')">
     <div class="sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
         <h2 class="sheet-title">Passer ce compte en réel</h2>
-        <button class="icon-btn" onclick="closeSheet('realModeSheet')" aria-label="Fermer">✕</button>
+        <button class="icon-btn" onclick="closeSheet('realModeSheet')">✕</button>
       </div>
-      <p class="text-muted" style="margin-top:0; margin-bottom:14px;">
-        Efface les données démo de ce compte et démarre avec ton vrai budget mensuel.
+      <p class="text-muted" style="margin-top:0; margin-bottom:12px;">
+        Efface les données démo de ce compte et démarre avec ton vrai montant mensuel.
       </p>
       <div class="row-2">
         <div class="form-group">
-          <label class="form-label" for="realBudgetInput">Budget (€)</label>
-          <input id="realBudgetInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="450" />
+          <label class="form-label" for="realBudgetInput">Bourse / Budget (€)</label>
+          <input id="realBudgetInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="550" />
         </div>
         <div class="form-group">
           <label class="form-label" for="realPayDayInput">Jour (1-28)</label>
@@ -1605,17 +1879,14 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       SHEET 7 : CONFIRMATION INLINE (JAMAIS DE confirm())
-       ====================================================================== -->
   <div id="confirmSheet" class="sheet-backdrop" onclick="closeBackdrop(event, 'confirmSheet')">
     <div class="sheet">
       <div class="sheet-grabber"></div>
       <div class="sheet-header">
         <h2 id="confirmTitle" class="sheet-title">Confirmer</h2>
-        <button class="icon-btn" onclick="closeSheet('confirmSheet')" aria-label="Fermer">✕</button>
+        <button class="icon-btn" onclick="closeSheet('confirmSheet')">✕</button>
       </div>
-      <p id="confirmMsg" class="text-muted" style="margin-top:0; margin-bottom:16px;"></p>
+      <p id="confirmMsg" class="text-muted" style="margin-top:0; margin-bottom:14px;"></p>
       <button id="confirmOkBtn" class="btn-primary danger">Confirmer</button>
       <button class="btn-secondary mt-2" onclick="closeSheet('confirmSheet')">Annuler</button>
     </div>
@@ -1623,57 +1894,56 @@
 
   <script>
     /* ==========================================================================
-       KOVA — ISOLATED MULTI-ACCOUNT ENGINE (100% OFFLINE LOCALSTORAGE)
+       KOVA — MOTEUR MULTI-COMPTES & ÉPARGNE ÉTUDIANTE (100 % OFFLINE)
        ========================================================================== */
-    const STORAGE_KEY = 'kova_app_v1';
+    const STORAGE_KEY = 'kova_student_v2';
     const BRACKET_PATH = "M 18 89 L 18 46 A 28 28 0 0 1 46 18 L 88 18 Q 94 18 89.8 22.2 L 76.8 35.2 Q 74 38 70 38 L 46 38 A 8 8 0 0 0 38 46 L 38 70 Q 38 74 35.2 76.8 L 22.2 89.8 Q 18 94 18 88 Z";
 
-    // 8 Sober Account Themes
     const THEMES = {
-      volt:    { id: 'volt',    name: 'Volt',     color: '#C6FF3D', end: '#8AF55B', ink: '#0B0D0C', rgb: '198, 255, 61' },
-      cobalt:  { id: 'cobalt',  name: 'Cobalt',   color: '#3B82F6', end: '#60A5FA', ink: '#FFFFFF', rgb: '59, 130, 246' },
-      emerald: { id: 'emerald', name: 'Émeraude', color: '#30D158', end: '#5EE887', ink: '#0B0D0C', rgb: '48, 209, 88' },
-      indigo:  { id: 'indigo',  name: 'Indigo',   color: '#6366F1', end: '#818CF8', ink: '#FFFFFF', rgb: '99, 102, 241' },
-      violet:  { id: 'violet',  name: 'Violet',   color: '#A855F7', end: '#C084FC', ink: '#FFFFFF', rgb: '168, 85, 247' },
-      amber:   { id: 'amber',   name: 'Ambre',    color: '#F59E0B', end: '#FBBF24', ink: '#0B0D0C', rgb: '245, 158, 11' },
-      coral:   { id: 'coral',   name: 'Corail',   color: '#EF4444', end: '#F87171', ink: '#FFFFFF', rgb: '239, 68, 68' },
-      titanium:{ id: 'titanium',name: 'Titane',   color: '#E5E7EB', end: '#9CA3AF', ink: '#0B0D0C', rgb: '229, 231, 235' }
+      volt:     { id: 'volt',     name: 'Volt',     color: '#C6FF3D', end: '#8AF55B', ink: '#0B0D0C', rgb: '198, 255, 61' },
+      cobalt:   { id: 'cobalt',   name: 'Cobalt',   color: '#3B82F6', end: '#60A5FA', ink: '#FFFFFF', rgb: '59, 130, 246' },
+      emerald:  { id: 'emerald',  name: 'Émeraude', color: '#32D74B', end: '#63E678', ink: '#0B0D0C', rgb: '50, 215, 75' },
+      indigo:   { id: 'indigo',   name: 'Indigo',   color: '#6366F1', end: '#818CF8', ink: '#FFFFFF', rgb: '99, 102, 241' },
+      violet:   { id: 'violet',   name: 'Violet',   color: '#A855F7', end: '#C084FC', ink: '#FFFFFF', rgb: '168, 85, 247' },
+      amber:    { id: 'amber',    name: 'Ambre',    color: '#F59E0B', end: '#FBBF24', ink: '#0B0D0C', rgb: '245, 158, 11' },
+      coral:    { id: 'coral',    name: 'Corail',   color: '#FF5A5F', end: '#FF8589', ink: '#FFFFFF', rgb: '255, 90, 95' },
+      titanium: { id: 'titanium', name: 'Titane',   color: '#E5E7EB', end: '#9CA3AF', ink: '#0B0D0C', rgb: '229, 231, 235' }
     };
 
-    const EXPENSE_CATS = ['Bouffe', 'Essence', 'Sorties', 'Achats', 'Autre'];
+    const EXPENSE_CATS = ['Courses / Jour', 'Resto / Bouffe', 'Sorties / Couple', 'Essence', 'Achats', 'Autre'];
+    const LEAK_CATS    = ['Courses / Jour', 'Resto / Bouffe', 'Sorties / Couple'];
     const INCOME_CATS  = ['Bourse', 'Salaire', 'Virement', 'Remboursement', 'Autre'];
 
     let appState = null;
     let displayedHeroCents = 0;
     let heroAnimFrame = null;
     let showAllTx = false;
-    let statsFilterCat = 'Tous';
+    let formulaOpen = false;
     let importMode = 'replace';
 
-    // Sheet working variables
+    // Sheet states
     let txType = 'expense';
-    let txCat = 'Bouffe';
+    let txCat = EXPENSE_CATS[0];
     let numRaw = '';
+    let simDelayHours = 48;
     let formThemeId = 'volt';
 
-    // Undo buffer (scoped to accountId)
+    // Undo & Toast
     let lastDeleted = null;
     let toastTimer = null;
     let audioCtx = null;
 
     /* ==========================================================================
-       IOS APPLE-TOUCH-ICON 512x512 PNG GENERATOR FROM KOVA SVG
+       LOGO KOVA -> PNG 512x512 POUR APPLE-TOUCH-ICON + EXPORT SVG
        ========================================================================== */
     function getKovaFullBleedSVG() {
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <linearGradient id="kb" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#D2DBD6"/>
+      <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#D2DBD6"/>
     </linearGradient>
     <linearGradient id="kc" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#C6FF3D"/>
-      <stop offset="100%" stop-color="#8AF55B"/>
+      <stop offset="0%" stop-color="#C6FF3D"/><stop offset="100%" stop-color="#8AF55B"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="#0B0D0C"/>
@@ -1687,19 +1957,16 @@
 
     function generateAppleTouchIconPNG() {
       try {
-        const svgStr = getKovaFullBleedSVG();
         const img = new Image();
-        const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const blob = new Blob([getKovaFullBleedSVG()], { type: 'image/svg+xml;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         img.onload = () => {
           const canvas = document.createElement('canvas');
           canvas.width = 512;
           canvas.height = 512;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, 512, 512);
-          const pngDataUrl = canvas.toDataURL('image/png');
+          canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
           const link = document.getElementById('appleTouchIcon');
-          if (link) link.setAttribute('href', pngDataUrl);
+          if (link) link.setAttribute('href', canvas.toDataURL('image/png'));
           URL.revokeObjectURL(url);
         };
         img.src = url;
@@ -1707,8 +1974,7 @@
     }
 
     function downloadKovaIconSVG() {
-      const svgStr = getKovaFullBleedSVG();
-      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const blob = new Blob([getKovaFullBleedSVG()], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1721,7 +1987,7 @@
     }
 
     /* ==========================================================================
-       TAPTIC AUDIO FEEDBACK (WEB AUDIO API)
+       SON TACTILE TAPTIC (WEB AUDIO API)
        ========================================================================== */
     function playTaptic(freq = 560) {
       if (!appState || !appState.soundEnabled) return;
@@ -1732,9 +1998,9 @@
         const gain = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.016);
+        osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.015);
         gain.gain.setValueAtTime(0.025, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.016);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.015);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
@@ -1743,10 +2009,16 @@
     }
 
     /* ==========================================================================
-       STATE, DEFAULT 2 ISOLATED ACCOUNTS & AUTOMATIC CYCLE RESET
+       ÉTAT PAR DÉFAUT (2 COMPTES 100 % CLOISONNÉS) & CYCLES
        ========================================================================== */
     function uid() {
       return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function todayISO(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
     function getCycleInfo(payDay) {
@@ -1772,50 +2044,95 @@
       return { start, end, next, totalDays, elapsedDays, remainingDays, day: d, cycleKey, label: `${fmt(start)} → ${fmt(end)}` };
     }
 
+    function createBlankAccount(name, theme, budgetCents, payDay) {
+      return {
+        id: uid(),
+        name,
+        theme,
+        budgetCents,
+        payDay,
+        cycleKey: getCycleInfo(payDay).cycleKey,
+        isDemo: false,
+        fixedCharges: [],
+        transactions: [],
+        // 6 modules épargne étudiante
+        autoSaveEnabled: false,
+        autoSaveCents: 4000,
+        goals: [],
+        roundupEnabled: true,
+        roundupStepCents: 100,
+        roundupPotCents: 0,
+        securedDailyCents: 0,
+        lastSecuredDate: null,
+        pendingTransferCents: 0,
+        waitingItems: [],
+        savedMoneyCents: 0,
+        categoryCaps: {
+          'Courses / Jour': 12000,
+          'Resto / Bouffe': 7000,
+          'Sorties / Couple': 8000,
+          'Essence': 0,
+          'Achats': 0,
+          'Autre': 0
+        },
+        survivalThresholdCents: 600
+      };
+    }
+
     function createDefaultState() {
       const now = new Date();
       const yest = new Date(now.getTime() - 86400000);
-      const acc1Id = uid();
-      const acc2Id = uid();
+      const twoDays = new Date(now.getTime() - 2 * 86400000);
+
+      const bourse = createBlankAccount('Bourse', 'volt', 55000, 8);
+      bourse.isDemo = true;
+      bourse.autoSaveEnabled = true;
+      bourse.autoSaveCents = 4000;
+      bourse.pendingTransferCents = 4130;
+      bourse.roundupPotCents = 130;
+      bourse.savedMoneyCents = 3500;
+      bourse.fixedCharges = [
+        { id: uid(), name: 'Forfait mobile', amountCents: 1599, active: true },
+        { id: uid(), name: 'Abonnements', amountCents: 1199, active: true },
+        { id: uid(), name: 'Essence prévue', amountCents: 5000, active: true }
+      ];
+      bourse.goals = [
+        { id: uid(), name: 'Réserve imprévus', targetCents: 20000, currentCents: 4000 }
+      ];
+      bourse.transactions = [
+        { id: uid(), type: 'expense', amountCents: 1240, category: 'Courses / Jour', note: 'Courses du soir', date: yest.toISOString() },
+        { id: uid(), type: 'expense', amountCents: 2430, category: 'Sorties / Couple', note: 'Resto à deux', date: twoDays.toISOString() }
+      ];
+      bourse.waitingItems = [
+        { id: uid(), name: 'Casque audio', priceCents: 5900, unlockAt: Date.now() + 36 * 3600000 }
+      ];
+
+      const perso = createBlankAccount('Perso', 'cobalt', 30000, 1);
+      perso.isDemo = true;
+      perso.fixedCharges = [
+        { id: uid(), name: 'Loisirs / Sport', amountCents: 2990, active: true }
+      ];
+      perso.transactions = [
+        { id: uid(), type: 'expense', amountCents: 950, category: 'Resto / Bouffe', note: 'Snack midi', date: yest.toISOString() }
+      ];
 
       return {
-        activeAccountId: acc1Id,
+        activeAccountId: bourse.id,
         soundEnabled: false,
-        accounts: [
-          {
-            id: acc1Id,
-            name: 'Bourse',
-            theme: 'volt',
-            budgetCents: 45000,
-            payDay: 8,
-            cycleKey: getCycleInfo(8).cycleKey,
-            isDemo: true,
-            fixedCharges: [
-              { id: uid(), name: 'Forfait mobile', amountCents: 1599, active: true },
-              { id: uid(), name: 'Abonnements', amountCents: 1199, active: true },
-              { id: uid(), name: 'Essence prévue', amountCents: 5000, active: true }
-            ],
-            transactions: [
-              { id: uid(), type: 'expense', amountCents: 1150, category: 'Bouffe', note: 'Déjeuner', date: now.toISOString() },
-              { id: uid(), type: 'expense', amountCents: 2490, category: 'Achats', note: 'Courses', date: yest.toISOString() }
-            ]
-          },
-          {
-            id: acc2Id,
-            name: 'Perso',
-            theme: 'cobalt',
-            budgetCents: 30000,
-            payDay: 1,
-            cycleKey: getCycleInfo(1).cycleKey,
-            isDemo: true,
-            fixedCharges: [
-              { id: uid(), name: 'Salle / Loisirs', amountCents: 2990, active: true }
-            ],
-            transactions: [
-              { id: uid(), type: 'expense', amountCents: 1800, category: 'Sorties', note: 'Ciné + café', date: now.toISOString() }
-            ]
-          }
-        ]
+        accounts: [bourse, perso]
+      };
+    }
+
+    function normalizeAccount(a) {
+      const base = createBlankAccount(a.name || 'Compte', THEMES[a.theme] ? a.theme : 'volt', a.budgetCents || 0, a.payDay || 1);
+      return {
+        ...base,
+        ...a,
+        categoryCaps: { ...base.categoryCaps, ...(a.categoryCaps || {}) },
+        fixedCharges: Array.isArray(a.fixedCharges) ? a.fixedCharges : [],
+        transactions: Array.isArray(a.transactions) ? a.transactions : [],
+        goals: Array.isArray(a.goals) ? a.goals : [],
+        waitingItems: Array.isArray(a.waitingItems) ? a.waitingItems : []
       };
     }
 
@@ -1828,14 +2145,16 @@
           return;
         }
         const parsed = JSON.parse(raw);
-        if (!parsed || !Array.isArray(parsed.accounts) || parsed.accounts.length === 0) {
-          throw new Error('Invalid state');
-        }
-        appState = parsed;
+        if (!parsed || !Array.isArray(parsed.accounts) || !parsed.accounts.length) throw new Error();
+        appState = {
+          activeAccountId: parsed.activeAccountId,
+          soundEnabled: Boolean(parsed.soundEnabled),
+          accounts: parsed.accounts.map(normalizeAccount)
+        };
         if (!appState.accounts.some(a => a.id === appState.activeAccountId)) {
           appState.activeAccountId = appState.accounts[0].id;
         }
-        checkAutomaticCycleRollovers();
+        checkCycleRollovers();
       } catch (_) {
         appState = createDefaultState();
         saveState();
@@ -1843,22 +2162,21 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {}
     }
 
-    /**
-     * Checks each account independently: if its monthly cycle has rolled over
-     * based on its own payDay, resets its monthly transactions while keeping active fixed charges.
-     */
-    function checkAutomaticCycleRollovers() {
+    function checkCycleRollovers() {
       let changed = false;
       for (const acc of appState.accounts) {
         const currentKey = getCycleInfo(acc.payDay).cycleKey;
         if (acc.cycleKey && acc.cycleKey !== currentKey) {
           acc.transactions = [];
+          acc.securedDailyCents = 0;
+          acc.lastSecuredDate = null;
           acc.cycleKey = currentKey;
+          if (acc.autoSaveEnabled && acc.autoSaveCents > 0) {
+            acc.pendingTransferCents += acc.autoSaveCents;
+          }
           changed = true;
         } else if (!acc.cycleKey) {
           acc.cycleKey = currentKey;
@@ -1873,7 +2191,7 @@
     }
 
     /* ==========================================================================
-       FORMATTERS & METRICS (STRICTLY SCOPED TO ACTIVE ACCOUNT)
+       CALCULS EXACTS (EN CENTIMES)
        ========================================================================== */
     function parseCents(str) {
       if (str === null || str === undefined) return NaN;
@@ -1901,62 +2219,114 @@
       return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function computeAccountMetrics(acc) {
-      const activeFixedCents = (acc.fixedCharges || []).filter(f => f.active).reduce((s, f) => s + f.amountCents, 0);
-      let incomeCents = 0, expenseCents = 0, adjustCents = 0;
+    function computeRoundup(amountCents, stepCents) {
+      if (!amountCents || amountCents <= 0) return 0;
+      const rem = amountCents % stepCents;
+      return rem === 0 ? 0 : stepCents - rem;
+    }
 
-      for (const tx of (acc.transactions || [])) {
+    function computeMetrics(acc) {
+      const cycle = getCycleInfo(acc.payDay);
+      const activeFixedCents = acc.fixedCharges.filter(f => f.active).reduce((s, f) => s + f.amountCents, 0);
+      const autoSaveCents = acc.autoSaveEnabled ? acc.autoSaveCents : 0;
+      const goalsCurrentCents = acc.goals.reduce((s, g) => s + g.currentCents, 0);
+      const lockedSavingsCents = autoSaveCents + goalsCurrentCents + acc.roundupPotCents + acc.securedDailyCents;
+
+      let incomeCents = 0, expenseCents = 0, adjustCents = 0, todaySpentCents = 0;
+      const catSpent = {};
+      const spentDates = new Set();
+      const todayKey = todayISO(0);
+
+      for (const tx of acc.transactions) {
         if (tx.type === 'income') incomeCents += tx.amountCents;
-        else if (tx.type === 'expense') expenseCents += tx.amountCents;
         else if (tx.type === 'adjustment') adjustCents += tx.amountCents;
+        else if (tx.type === 'expense') {
+          expenseCents += tx.amountCents;
+          catSpent[tx.category] = (catSpent[tx.category] || 0) + tx.amountCents;
+          const dKey = tx.date.slice(0, 10);
+          spentDates.add(dKey);
+          if (dKey === todayKey) todaySpentCents += tx.amountCents;
+        }
       }
 
-      const freeBaseCents = acc.budgetCents - activeFixedCents + incomeCents;
+      const freeBaseCents = acc.budgetCents + incomeCents - activeFixedCents - lockedSavingsCents;
       const vraiDispoCents = freeBaseCents - expenseCents + adjustCents;
-      const cycle = getCycleInfo(acc.payDay);
       const dailyBudgetCents = Math.round(vraiDispoCents / cycle.remainingDays);
-      const avgDailySpendCents = Math.round(expenseCents / cycle.elapsedDays);
-      const pctLeft = freeBaseCents > 0 ? Math.max(0, Math.min(100, Math.round((vraiDispoCents / freeBaseCents) * 100))) : 0;
 
-      return { activeFixedCents, incomeCents, expenseCents, adjustCents, freeBaseCents, vraiDispoCents, dailyBudgetCents, avgDailySpendCents, pctLeft, cycle };
+      // Calcul "Reste du jour" : budget alloué au début de la journée vs dépenses d'aujourd'hui
+      const startOfDayDispo = vraiDispoCents + todaySpentCents;
+      const todayAllocatedCents = Math.round(startOfDayDispo / cycle.remainingDays);
+      const todayMarginCents = Math.max(0, todayAllocatedCents - todaySpentCents);
+      const canSecureToday = todayMarginCents >= 50 && acc.lastSecuredDate !== todayKey;
+
+      // No-Spend Streak (série en cours & total cycle)
+      let currentStreak = 0;
+      for (let i = 0; i < 60; i++) {
+        const key = todayISO(-i);
+        if (spentDates.has(key)) break;
+        currentStreak++;
+      }
+      let cycleNoSpendDays = 0;
+      for (let i = 0; i < cycle.elapsedDays; i++) {
+        const dt = new Date(cycle.start.getTime() + i * 86400000);
+        const k = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        if (!spentDates.has(k)) cycleNoSpendDays++;
+      }
+
+      // Fuites Bouffe & Sorties
+      const leaksCents = LEAK_CATS.reduce((s, c) => s + (catSpent[c] || 0), 0);
+      const leaksAvgDayCents = Math.round(leaksCents / cycle.elapsedDays);
+      const leaksPctBudget = acc.budgetCents > 0 ? Math.min(100, Math.round((leaksCents / acc.budgetCents) * 100)) : 0;
+
+      // Statut (Serein / Vigilance / Mode Strict Survie)
+      const pctLeft = freeBaseCents > 0 ? Math.max(0, Math.min(100, Math.round((vraiDispoCents / freeBaseCents) * 100))) : 0;
+      let status = 'serein';
+      if (vraiDispoCents < 0 || dailyBudgetCents < acc.survivalThresholdCents) status = 'strict';
+      else if (pctLeft < 30) status = 'vigilance';
+
+      return {
+        cycle, activeFixedCents, autoSaveCents, goalsCurrentCents, lockedSavingsCents,
+        incomeCents, expenseCents, adjustCents, freeBaseCents, vraiDispoCents,
+        dailyBudgetCents, todayMarginCents, canSecureToday,
+        catSpent, spentDates, currentStreak, cycleNoSpendDays,
+        leaksCents, leaksAvgDayCents, leaksPctBudget, pctLeft, status
+      };
     }
 
     /* ==========================================================================
-       THEME APPLICATION & SMOOTH COUNTER ANIMATION
+       THÈME & ANIMATION COMPTEUR
        ========================================================================== */
-    function applyAccountTheme(themeKey) {
+    function applyTheme(themeKey) {
       const t = THEMES[themeKey] || THEMES.volt;
-      const root = document.documentElement;
-      root.style.setProperty('--accent', t.color);
-      root.style.setProperty('--accent-end', t.end);
-      root.style.setProperty('--accent-ink', t.ink);
-      root.style.setProperty('--accent-rgb', t.rgb);
-
+      const r = document.documentElement;
+      r.style.setProperty('--accent', t.color);
+      r.style.setProperty('--accent-end', t.end);
+      r.style.setProperty('--accent-ink', t.ink);
+      r.style.setProperty('--accent-rgb', t.rgb);
       document.getElementById('coreStop1').setAttribute('stop-color', t.color);
       document.getElementById('coreStop2').setAttribute('stop-color', t.end);
     }
 
-    function animateHeroCounter(targetCents) {
+    function animateHero(targetCents) {
       if (heroAnimFrame) cancelAnimationFrame(heroAnimFrame);
-      const startCents = displayedHeroCents;
-      const diff = targetCents - startCents;
+      const start = displayedHeroCents;
+      const diff = targetCents - start;
       if (Math.abs(diff) < 1) {
         renderHeroDigits(targetCents);
         displayedHeroCents = targetCents;
         return;
       }
-      const duration = 380;
       const t0 = performance.now();
-      function frame(now) {
-        const p = Math.min(1, (now - t0) / duration);
+      function step(now) {
+        const p = Math.min(1, (now - t0) / 360);
         const eased = p === 1 ? 1 : 1 - Math.pow(2, -9 * p);
-        const val = Math.round(startCents + diff * eased);
+        const val = Math.round(start + diff * eased);
         displayedHeroCents = val;
         renderHeroDigits(val);
-        if (p < 1) heroAnimFrame = requestAnimationFrame(frame);
+        if (p < 1) heroAnimFrame = requestAnimationFrame(step);
         else displayedHeroCents = targetCents;
       }
-      heroAnimFrame = requestAnimationFrame(frame);
+      heroAnimFrame = requestAnimationFrame(step);
     }
 
     function renderHeroDigits(cents) {
@@ -1967,140 +2337,261 @@
     }
 
     /* ==========================================================================
-       RENDER ALL UI (ACTIVE ACCOUNT ONLY)
+       RENDU GLOBAL
        ========================================================================== */
-    function renderAll(animateCounter = true) {
+    function renderAll(animate = true) {
       const acc = getActiveAccount();
-      const t = THEMES[acc.theme] || THEMES.volt;
-      const m = computeAccountMetrics(acc);
+      const m = computeMetrics(acc);
+      applyTheme(acc.theme);
 
-      applyAccountTheme(acc.theme);
-
-      // Account Switcher Pills
+      // Sélecteur de comptes
       document.getElementById('accountPills').innerHTML = appState.accounts.map(a => {
         const th = THEMES[a.theme] || THEMES.volt;
-        const active = a.id === acc.id;
         return `
-          <button class="acc-pill ${active ? 'active' : ''}" role="tab" aria-selected="${active}" onclick="switchAccount('${a.id}')">
+          <button class="acc-pill ${a.id === acc.id ? 'active' : ''}" onclick="switchAccount('${a.id}')">
             <span class="acc-dot" style="background:${th.color};"></span>
             <span>${esc(a.name)}</span>
           </button>`;
       }).join('');
 
-      // Demo Banner
       document.getElementById('demoBanner').classList.toggle('hidden', !acc.isDemo);
 
-      // Tab 1: Hero Titanium Card
-      document.getElementById('heroAccDot').style.background = t.color;
-      document.getElementById('heroAccName').textContent = acc.name;
-      document.getElementById('heroCycleDates').textContent = m.cycle.label;
+      renderDispo(acc, m, animate);
+      renderEpargne(acc, m);
+      renderFixes(acc, m);
+      renderStats(acc, m);
+    }
 
-      const balEl = document.getElementById('heroBalance');
-      balEl.classList.toggle('negative', m.vraiDispoCents < 0);
-      if (animateCounter) animateHeroCounter(m.vraiDispoCents);
+    function renderDispo(acc, m, animate) {
+      const heroCard = document.getElementById('heroCard');
+      heroCard.classList.remove('strict-mode', 'danger-mode');
+      const badge = document.getElementById('statusBadge');
+      badge.className = 'status-badge';
+      if (m.status === 'strict') {
+        badge.classList.add('strict');
+        badge.textContent = 'MODE STRICT · Survie';
+        heroCard.classList.add(m.vraiDispoCents < 0 ? 'danger-mode' : 'strict-mode');
+      } else if (m.status === 'vigilance') {
+        badge.classList.add('vigilance');
+        badge.textContent = 'Vigilance';
+      } else {
+        badge.textContent = 'Serein';
+      }
+
+      document.getElementById('streakBadge').textContent = `${m.currentStreak} j sans dépense`;
+      document.getElementById('heroAccLabel').textContent = acc.name;
+
+      const bal = document.getElementById('heroBalance');
+      bal.classList.toggle('negative', m.vraiDispoCents < 0);
+      if (animate) animateHero(m.vraiDispoCents);
       else { displayedHeroCents = m.vraiDispoCents; renderHeroDigits(m.vraiDispoCents); }
 
-      document.getElementById('heroDailyVal').textContent = `${fmtEuro(m.dailyBudgetCents)} / jour`;
+      document.getElementById('heroDaily').textContent = `${fmtEuro(m.dailyBudgetCents)} / jour`;
       document.getElementById('heroCountdown').textContent = `J-${m.cycle.remainingDays} avant le ${m.cycle.day}`;
 
-      const fill = document.getElementById('heroProgressFill');
-      fill.style.width = `${m.pctLeft}%`;
-      fill.classList.toggle('danger', m.vraiDispoCents < 0 || m.pctLeft < 15);
+      const prog = document.getElementById('heroProgress');
+      prog.style.width = `${m.pctLeft}%`;
+      prog.className = `progress-fill ${m.status === 'strict' ? 'coral' : m.status === 'vigilance' ? 'amber' : ''}`;
 
-      document.getElementById('sumBudget').textContent = fmtShortEuro(acc.budgetCents);
-      document.getElementById('sumFixes').textContent = `− ${fmtShortEuro(m.activeFixedCents)}`;
-      document.getElementById('sumSpent').textContent = fmtShortEuro(m.expenseCents);
+      document.getElementById('formulaSummary').textContent = `${m.cycle.label} · Détail du calcul`;
+      document.getElementById('formulaBox').innerHTML = `
+        <div class="formula-line"><span>Base mensuelle</span><span>${fmtEuro(acc.budgetCents)}</span></div>
+        <div class="formula-line"><span>Entrées du cycle</span><span>+ ${fmtEuro(m.incomeCents)}</span></div>
+        <div class="formula-line"><span>Charges fixes actives</span><span>− ${fmtEuro(m.activeFixedCents)}</span></div>
+        <div class="formula-line"><span>Épargne verrouillée (Auto + Cagnottes + Tirelire)</span><span>− ${fmtEuro(m.lockedSavingsCents)}</span></div>
+        <div class="formula-line"><span>Dépenses du cycle</span><span>− ${fmtEuro(m.expenseCents)}</span></div>
+        ${m.adjustCents !== 0 ? `<div class="formula-line"><span>Recalibrages</span><span>${fmtEuro(m.adjustCents, true)}</span></div>` : ''}
+        <div class="formula-line"><span>Vrai dispo</span><span>${fmtEuro(m.vraiDispoCents)}</span></div>
+      `;
 
-      renderTxList(acc);
-      renderFixesTab(acc, m);
-      renderStatsTab(acc, m);
-    }
-
-    function getDateGroupLabel(iso) {
-      const d = new Date(iso);
-      const today = new Date();
-      const yest = new Date(today.getTime() - 86400000);
-      if (d.toDateString() === today.toDateString()) return "Aujourd'hui";
-      if (d.toDateString() === yest.toDateString()) return 'Hier';
-      return d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
-    }
-
-    function buildTxRowHTML(tx) {
-      const title = tx.note || tx.category;
-      const timeStr = new Date(tx.date).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      const sub = tx.note ? `${tx.category} · ${timeStr}` : timeStr;
-
-      let amtHtml = '', ico = '−';
-      if (tx.type === 'expense') {
-        amtHtml = `<span class="row-amount tabular expense">− ${fmtEuro(tx.amountCents)}</span>`;
-        ico = '−';
-      } else if (tx.type === 'income') {
-        amtHtml = `<span class="row-amount tabular income">+ ${fmtEuro(tx.amountCents)}</span>`;
-        ico = '+';
+      // Pilule Sécuriser le reste du jour
+      const secPill = document.getElementById('secureDayPill');
+      if (m.canSecureToday) {
+        secPill.classList.remove('hidden');
+        document.getElementById('secureDayCta').textContent = `Sécuriser +${fmtEuro(m.todayMarginCents)}`;
       } else {
-        amtHtml = `<span class="row-amount tabular adjustment">${fmtEuro(tx.amountCents, true)}</span>`;
-        ico = '↻';
+        secPill.classList.add('hidden');
       }
 
-      return `
-        <div class="list-row">
-          <div class="row-icon font-display" style="font-size:15px; color:${tx.type === 'income' ? 'var(--accent)' : 'var(--text-secondary)'};">${ico}</div>
-          <div class="row-main">
-            <div class="row-title">${esc(title)}</div>
-            <div class="row-sub">${esc(sub)}</div>
-          </div>
-          <div class="row-right">
-            ${amtHtml}
-            <button class="del-btn" onclick="deleteTx('${tx.id}')" aria-label="Supprimer">✕</button>
-          </div>
-        </div>`;
+      // Micro-barre Garde-fous
+      const grBox = document.getElementById('dispoGuardrails');
+      const capped = EXPENSE_CATS.filter(c => (acc.categoryCaps[c] || 0) > 0);
+      if (!capped.length) {
+        grBox.classList.add('hidden');
+      } else {
+        grBox.classList.remove('hidden');
+        grBox.innerHTML = `<div class="section-title" style="margin-bottom:8px;">Garde-fous du cycle</div>` + capped.slice(0, 3).map(cat => {
+          const cap = acc.categoryCaps[cat];
+          const spent = m.catSpent[cat] || 0;
+          const pct = Math.min(100, Math.round((spent / cap) * 100));
+          const cls = pct >= 100 ? 'coral' : pct >= 80 ? 'amber' : '';
+          return `
+            <div class="gr-row">
+              <div class="gr-top tabular">
+                <span>${esc(cat)}</span>
+                <span style="color:${pct >= 100 ? 'var(--coral)' : pct >= 80 ? 'var(--amber)' : 'var(--text-secondary)'};">${fmtShortEuro(spent)} / ${fmtShortEuro(cap)}</span>
+              </div>
+              <div class="gr-track"><div class="gr-fill ${cls}" style="width:${pct}%;"></div></div>
+            </div>`;
+        }).join('');
+      }
+
+      // 5 derniers mouvements
+      const listEl = document.getElementById('dispoTxList');
+      const toggleBtn = document.getElementById('toggleAllTxBtn');
+      const sorted = [...acc.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (!sorted.length) {
+        toggleBtn.classList.add('hidden');
+        listEl.innerHTML = `<div class="empty-state">Aucun mouvement sur ce cycle.</div>`;
+      } else {
+        const visible = showAllTx ? sorted : sorted.slice(0, 5);
+        toggleBtn.classList.toggle('hidden', sorted.length <= 5);
+        toggleBtn.textContent = showAllTx ? 'Réduire' : `Tout voir (${sorted.length})`;
+        listEl.innerHTML = visible.map(tx => {
+          const title = tx.note || tx.category;
+          const dStr = new Date(tx.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+          const sub = tx.note ? `${tx.category} · ${dStr}` : dStr;
+          const amt = tx.type === 'expense'
+            ? `<span class="row-amount tabular">− ${fmtEuro(tx.amountCents)}</span>`
+            : tx.type === 'income'
+              ? `<span class="row-amount tabular income">+ ${fmtEuro(tx.amountCents)}</span>`
+              : `<span class="row-amount tabular adjustment">${fmtEuro(tx.amountCents, true)}</span>`;
+          return `
+            <div class="list-row">
+              <div class="row-icon font-display" style="color:${tx.type === 'income' ? 'var(--accent)' : 'var(--text-secondary)'};">${tx.type === 'income' ? '+' : tx.type === 'expense' ? '−' : '↻'}</div>
+              <div class="row-main">
+                <div class="row-title">${esc(title)}</div>
+                <div class="row-sub">${esc(sub)}</div>
+              </div>
+              <div class="row-right">
+                ${amt}
+                <button class="del-btn" onclick="deleteTx('${tx.id}')" aria-label="Supprimer">✕</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
     }
 
-    function renderTxList(acc) {
-      const container = document.getElementById('txListContainer');
-      const toggleBtn = document.getElementById('toggleAllTxBtn');
-      const txs = [...(acc.transactions || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
+    function renderEpargne(acc, m) {
+      // Bandeau Livret
+      document.getElementById('pendingTransferVal').textContent = fmtEuro(acc.pendingTransferCents);
+      document.getElementById('markTransferredBtn').disabled = acc.pendingTransferCents <= 0;
 
-      if (!txs.length) {
-        toggleBtn.classList.add('hidden');
-        container.innerHTML = `<div class="glass-panel empty-state">Aucun mouvement sur ce cycle.<br/>Ajoute une dépense ou une entrée en 2 taps.</div>`;
+      // Paye-toi en premier
+      document.getElementById('autoSaveToggle').checked = acc.autoSaveEnabled;
+      document.getElementById('autoSaveInput').value = (acc.autoSaveCents / 100).toString().replace('.', ',');
+
+      // Cagnottes
+      document.getElementById('totalGoalsVal').textContent = fmtShortEuro(m.goalsCurrentCents);
+      const goalsEl = document.getElementById('goalsList');
+      if (!acc.goals.length) {
+        goalsEl.innerHTML = `<div class="empty-state">Aucun objectif. Crée une cagnotte pour tes projets ou imprévus.</div>`;
+      } else {
+        goalsEl.innerHTML = acc.goals.map(g => {
+          const pct = g.targetCents > 0 ? Math.min(100, Math.round((g.currentCents / g.targetCents) * 100)) : 0;
+          return `
+            <div class="goal-card">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <span class="row-title">${esc(g.name)}</span>
+                <span class="tabular font-display" style="font-size:13px; font-weight:600;">${fmtShortEuro(g.currentCents)} / ${fmtShortEuro(g.targetCents)}</span>
+              </div>
+              <div class="gr-track"><div class="gr-fill" style="width:${pct}%;"></div></div>
+              <div class="goal-actions">
+                <button class="mini-btn accent" onclick="openFundGoalSheet('${g.id}')">+ Alimenter</button>
+                <button class="mini-btn danger" onclick="confirmBreakGoal('${g.id}')">Casser (urgence)</button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      // Arrondis & Restes
+      document.getElementById('roundupToggle').checked = acc.roundupEnabled;
+      document.getElementById('step1Btn').classList.toggle('active', acc.roundupStepCents === 100);
+      document.getElementById('step2Btn').classList.toggle('active', acc.roundupStepCents === 200);
+      document.getElementById('roundupPotVal').textContent = fmtEuro(acc.roundupPotCents);
+      document.getElementById('securedDailyVal').textContent = fmtEuro(acc.securedDailyCents);
+
+      // Liste d'attente 24/48/72h
+      document.getElementById('savedMoneyBadge').textContent = fmtShortEuro(acc.savedMoneyCents);
+      renderWaitingList(acc);
+
+      // Plafonds catégories
+      document.getElementById('capsList').innerHTML = EXPENSE_CATS.map(cat => {
+        const cap = acc.categoryCaps[cat] || 0;
+        const spent = m.catSpent[cat] || 0;
+        const pct = cap > 0 ? Math.min(100, Math.round((spent / cap) * 100)) : 0;
+        const cls = pct >= 100 ? 'coral' : pct >= 80 ? 'amber' : '';
+        return `
+          <div class="list-row" style="cursor:pointer; flex-direction:column; align-items:stretch; gap:6px;" onclick="openCapSheet('${cat}')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="row-title">${esc(cat)}</span>
+              <span class="tabular" style="font-size:12px; color:var(--text-secondary);">${cap > 0 ? `${fmtShortEuro(spent)} / ${fmtShortEuro(cap)}` : 'Sans plafond ›'}</span>
+            </div>
+            ${cap > 0 ? `<div class="gr-track"><div class="gr-fill ${cls}" style="width:${pct}%;"></div></div>` : ''}
+          </div>`;
+      }).join('');
+
+      // Frise 14 jours sans dépense + Seuil survie
+      document.getElementById('streakCurrentTxt').textContent = `${m.currentStreak} j`;
+      document.getElementById('streakCycleTxt').textContent = `${m.cycleNoSpendDays} jours à 0 € sur ce cycle`;
+      let stripHtml = '';
+      for (let i = 13; i >= 0; i--) {
+        const k = todayISO(-i);
+        const spent = m.spentDates.has(k);
+        const dayNum = k.slice(8, 10);
+        stripHtml += `<div class="streak-cell ${spent ? 'spent' : 'nospend'}" title="${k}">${dayNum}</div>`;
+      }
+      document.getElementById('streakStrip').innerHTML = stripHtml;
+      document.getElementById('survivalInput').value = (acc.survivalThresholdCents / 100).toString().replace('.', ',');
+    }
+
+    function renderWaitingList(acc) {
+      const el = document.getElementById('waitingList');
+      if (!acc.waitingItems.length) {
+        el.innerHTML = `<div class="empty-state">Aucune envie en attente. Utilise « Simuler » avant un achat impulsif.</div>`;
         return;
       }
-
-      const visible = showAllTx ? txs : txs.slice(0, 6);
-      toggleBtn.classList.toggle('hidden', txs.length <= 6);
-      toggleBtn.textContent = showAllTx ? 'Réduire' : `Tout voir (${txs.length})`;
-
-      const groups = [];
-      for (const tx of visible) {
-        const gLabel = getDateGroupLabel(tx.date);
-        let g = groups.find(x => x.label === gLabel);
-        if (!g) { g = { label: gLabel, items: [] }; groups.push(g); }
-        g.items.push(tx);
-      }
-
-      container.innerHTML = groups.map(g => `
-        <div class="date-label">${esc(g.label)}</div>
-        <div class="glass-panel" style="margin-bottom:8px;">
-          ${g.items.map(buildTxRowHTML).join('')}
-        </div>
-      `).join('');
+      const now = Date.now();
+      el.innerHTML = acc.waitingItems.map(item => {
+        const remMs = item.unlockAt - now;
+        const unlocked = remMs <= 0;
+        let timerTxt = 'Débloqué';
+        if (!unlocked) {
+          const hrs = Math.floor(remMs / 3600000);
+          const mins = Math.floor((remMs % 3600000) / 60000);
+          const secs = Math.floor((remMs % 60000) / 1000);
+          timerTxt = `${String(hrs).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+        }
+        return `
+          <div class="waiting-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div>
+                <div class="row-title">${esc(item.name)}</div>
+                <div class="row-sub tabular">${fmtEuro(item.priceCents)}</div>
+              </div>
+              <span class="countdown-tag tabular ${unlocked ? 'unlocked' : ''}">${timerTxt}</span>
+            </div>
+            <div class="goal-actions">
+              <button class="mini-btn accent" onclick="avoidWaitingItem('${item.id}')">Évité ✓ (+${fmtShortEuro(item.priceCents)})</button>
+              <button class="mini-btn" ${unlocked ? '' : 'disabled'} onclick="buyWaitingItem('${item.id}')">${unlocked ? 'Acheter quand même' : 'Verrouillé'}</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
-    function renderFixesTab(acc, m) {
-      document.getElementById('fixesAccLabel').textContent = acc.name;
-      document.getElementById('fixesBadgeTotal').textContent = `− ${fmtShortEuro(m.activeFixedCents)} fixes`;
+    function renderFixes(acc, m) {
+      document.getElementById('fixesAccName').textContent = acc.name;
+      document.getElementById('fixesTotalBadge').textContent = `− ${fmtShortEuro(m.activeFixedCents)} fixes`;
       document.getElementById('budgetInput').value = (acc.budgetCents / 100).toString().replace('.', ',');
       document.getElementById('payDayInput').value = acc.payDay;
 
-      const listEl = document.getElementById('fixedListContainer');
+      const listEl = document.getElementById('fixedList');
       if (!acc.fixedCharges.length) {
         listEl.innerHTML = `<div class="empty-state">Aucune charge fixe sur ce compte.</div>`;
         return;
       }
-
       listEl.innerHTML = acc.fixedCharges.map(f => `
-        <div class="list-row no-icon" style="cursor:pointer;" onclick="openFixedSheet('${f.id}')">
+        <div class="list-row" style="cursor:pointer;" onclick="openFixedSheet('${f.id}')">
           <div class="row-main">
             <div class="row-title" style="${f.active ? '' : 'opacity:0.45;'}">${esc(f.name)}</div>
             <div class="row-sub">${f.active ? 'Pré-déduite chaque cycle' : 'En pause'}</div>
@@ -2116,66 +2607,46 @@
       `).join('');
     }
 
-    function renderStatsTab(acc, m) {
-      document.getElementById('statAvgDay').textContent = `${fmtEuro(m.avgDailySpendCents)} / j`;
-      document.getElementById('statTargetDay').textContent = `${fmtEuro(m.dailyBudgetCents)} / j`;
-      document.getElementById('renameAccInput').value = acc.name;
-      document.getElementById('soundToggle').checked = Boolean(appState.soundEnabled);
+    function renderStats(acc, m) {
+      // Bloc dédié Fuites Bouffe & Sorties
+      document.getElementById('leaksTotalVal').textContent = fmtEuro(m.leaksCents);
+      document.getElementById('leaksPctBadge').textContent = `${m.leaksPctBudget} % du budget`;
+      document.getElementById('leaksSubVal').textContent = `Moyenne : ${fmtEuro(m.leaksAvgDayCents)} / jour · Courses/Jour + Resto + Sorties`;
+      const lBar = document.getElementById('leaksBarFill');
+      lBar.style.width = `${m.leaksPctBudget}%`;
+      lBar.className = `gr-fill ${m.leaksPctBudget >= 50 ? 'coral' : m.leaksPctBudget >= 35 ? 'amber' : ''}`;
 
-      const slug = acc.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'compte';
-      document.getElementById('exportSubLabel').textContent = `Uniquement ce compte · kova-${slug}.json`;
-
-      // Active account theme swatches
-      document.getElementById('activeThemeSwatches').innerHTML = Object.values(THEMES).map(th => `
-        <button class="swatch-btn ${acc.theme === th.id ? 'selected' : ''}"
-                style="background:${th.color};"
-                title="${th.name}"
-                onclick="changeActiveAccountTheme('${th.id}')"></button>
-      `).join('');
-
-      // Category breakdown
-      const catEl = document.getElementById('statsCatContainer');
+      // Dépenses par catégorie
+      const catEl = document.getElementById('statsCatCard');
       if (m.expenseCents <= 0) {
         catEl.innerHTML = `<div class="empty-state" style="padding:10px 0;">Aucune dépense sur ce cycle.</div>`;
       } else {
-        const totals = {};
-        for (const tx of acc.transactions) {
-          if (tx.type === 'expense') totals[tx.category] = (totals[tx.category] || 0) + tx.amountCents;
-        }
-        const sorted = Object.entries(totals).sort((a, b) => b[1] - a[1]);
+        const sorted = Object.entries(m.catSpent).sort((a, b) => b[1] - a[1]);
         catEl.innerHTML = sorted.map(([cat, cents]) => {
           const pct = Math.round((cents / m.expenseCents) * 100);
           return `
-            <div class="stat-bar-row">
-              <div class="stat-bar-top">
+            <div class="gr-row">
+              <div class="gr-top tabular">
                 <span>${esc(cat)} <span style="color:var(--text-secondary);">(${pct} %)</span></span>
-                <span class="tabular font-display" style="font-weight:600;">${fmtEuro(cents)}</span>
+                <span class="font-display" style="font-weight:600;">${fmtEuro(cents)}</span>
               </div>
-              <div class="stat-bar-track">
-                <div class="stat-bar-fill" style="width:${pct}%; background:var(--accent);"></div>
-              </div>
+              <div class="gr-track"><div class="gr-fill" style="width:${pct}%;"></div></div>
             </div>`;
         }).join('');
       }
 
-      // Filterable History
-      const cats = ['Tous', ...EXPENSE_CATS, 'Entrées'];
-      document.getElementById('statsFilterRow').innerHTML = cats.map(c => `
-        <button class="filter-chip ${statsFilterCat === c ? 'active' : ''}" onclick="setStatsFilter('${c}')">${esc(c)}</button>
+      document.getElementById('renameAccInput').value = acc.name;
+      document.getElementById('soundToggle').checked = appState.soundEnabled;
+      const slug = acc.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'compte';
+      document.getElementById('exportFileSub').textContent = `Uniquement ce compte · kova-${slug}.json`;
+
+      document.getElementById('activeThemeSwatches').innerHTML = Object.values(THEMES).map(th => `
+        <button class="swatch-btn ${acc.theme === th.id ? 'selected' : ''}" style="background:${th.color};" onclick="changeActiveTheme('${th.id}')"></button>
       `).join('');
-
-      const histEl = document.getElementById('statsHistoryContainer');
-      let list = [...(acc.transactions || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
-      if (statsFilterCat === 'Entrées') list = list.filter(t => t.type === 'income');
-      else if (statsFilterCat !== 'Tous') list = list.filter(t => t.category === statsFilterCat);
-
-      histEl.innerHTML = list.length
-        ? list.map(buildTxRowHTML).join('')
-        : `<div class="empty-state">Aucun mouvement pour ce filtre.</div>`;
     }
 
     /* ==========================================================================
-       NAVIGATION, ACCOUNT SWITCHING & TOAST
+       ACTIONS UTILISATEUR (NAVIGATION, TOAST, TRANSACTIONS)
        ========================================================================== */
     function switchTab(tab, idx) {
       playTaptic(520);
@@ -2191,91 +2662,69 @@
       playTaptic(600);
       appState.activeAccountId = id;
       showAllTx = false;
-      statsFilterCat = 'Tous';
       lastDeleted = null;
       saveState();
       renderAll(true);
     }
 
-    function setStatsFilter(cat) {
-      statsFilterCat = cat;
-      renderAll(false);
+    function toggleFormula() {
+      formulaOpen = !formulaOpen;
+      document.getElementById('formulaBox').classList.toggle('hidden', !formulaOpen);
+      document.getElementById('formulaChevron').textContent = formulaOpen ? '▴' : '▾';
     }
 
     function toggleShowAllTx() {
       showAllTx = !showAllTx;
-      renderTxList(getActiveAccount());
+      renderAll(false);
     }
 
-    function openSheet(id) {
-      playTaptic(540);
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeSheet(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function closeBackdrop(e, id) {
-      if (e.target.id === id) closeSheet(id);
-    }
+    function openSheet(id) { playTaptic(540); document.getElementById(id).classList.add('open'); }
+    function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+    function closeBackdrop(e, id) { if (e.target.id === id) closeSheet(id); }
 
     function showToast(msg, type = 'accent', allowUndo = false) {
       const pill = document.getElementById('toastPill');
-      const dot = document.getElementById('toastDot');
-      const undoBtn = document.getElementById('toastUndoBtn');
-
       document.getElementById('toastText').textContent = msg;
-      dot.className = `toast-dot ${type === 'danger' ? 'danger' : type === 'success' ? 'success' : ''}`;
-      undoBtn.classList.toggle('hidden', !allowUndo);
-
+      document.getElementById('toastDot').className = `toast-dot ${type === 'danger' ? 'danger' : type === 'amber' ? 'amber' : ''}`;
+      document.getElementById('toastUndoBtn').classList.toggle('hidden', !allowUndo);
       pill.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         pill.classList.remove('show');
         if (!allowUndo) lastDeleted = null;
-      }, allowUndo ? 4200 : 2300);
+      }, allowUndo ? 4200 : 2500);
     }
 
     /* ==========================================================================
-       TRANSACTIONS & NUMPAD
+       PAVÉ NUMÉRIQUE & TRANSACTIONS (AVEC ARRONDI AUTOMATIQUE)
        ========================================================================== */
     function openTxSheet(type) {
       txType = type;
       numRaw = '';
       document.getElementById('txNoteInput').value = '';
       document.getElementById('txSheetTitle').textContent = type === 'expense' ? 'Nouvelle dépense' : 'Nouvelle entrée';
-      const disp = document.getElementById('numpadDisplay');
-      disp.className = `amount-stage-val tabular ${type}`;
+      document.getElementById('numpadDisplay').className = `amount-stage-val tabular ${type}`;
       document.getElementById('txSubmitBtn').textContent = type === 'expense' ? 'Valider la dépense' : "Valider l'entrée";
       txCat = type === 'expense' ? EXPENSE_CATS[0] : INCOME_CATS[0];
-      renderTxCatPills();
+      renderTxCats();
       updateNumpadDisplay();
       openSheet('txSheet');
     }
 
-    function renderTxCatPills() {
+    function renderTxCats() {
       const list = txType === 'expense' ? EXPENSE_CATS : INCOME_CATS;
       document.getElementById('txCatPills').innerHTML = list.map(c => `
-        <button class="cat-pill ${c === txCat ? 'selected' : ''}" onclick="selectTxCat('${c}')">${esc(c)}</button>
+        <button class="cat-pill ${c === txCat ? 'selected' : ''}" onclick="txCat='${c}'; playTaptic(600); renderTxCats();">${esc(c)}</button>
       `).join('');
-    }
-
-    function selectTxCat(cat) {
-      playTaptic(620);
-      txCat = cat;
-      renderTxCatPills();
     }
 
     function numPress(key) {
       playTaptic(key === 'back' ? 420 : 580);
       if (key === 'back') numRaw = numRaw.slice(0, -1);
-      else if (key === ',') {
-        if (!numRaw.includes(',')) numRaw = numRaw === '' ? '0,' : numRaw + ',';
-      } else {
-        if (numRaw.includes(',')) {
-          if (numRaw.split(',')[1].length >= 2) return;
-        } else if (numRaw.length >= 6) return;
+      else if (key === ',') { if (!numRaw.includes(',')) numRaw = numRaw === '' ? '0,' : numRaw + ','; }
+      else {
+        if (numRaw.includes(',')) { if (numRaw.split(',')[1].length >= 2) return; }
+        else if (numRaw.length >= 6) return;
         numRaw = numRaw === '0' ? key : numRaw + key;
       }
       updateNumpadDisplay();
@@ -2283,19 +2732,32 @@
 
     function updateNumpadDisplay() {
       document.getElementById('numpadDisplay').textContent = numRaw ? `${numRaw} €` : '0,00 €';
+      const prevEl = document.getElementById('roundupPreview');
+      const acc = getActiveAccount();
+      if (txType === 'expense' && acc.roundupEnabled && numRaw) {
+        const c = parseCents(numRaw);
+        const r = computeRoundup(c, acc.roundupStepCents);
+        prevEl.textContent = r > 0 ? `+ ${fmtEuro(r)} mis en tirelire arrondi` : '';
+      } else {
+        prevEl.textContent = '';
+      }
     }
 
     function submitTx() {
       const cents = parseCents(numRaw);
-      if (isNaN(cents) || cents <= 0) {
-        showToast('Saisis un montant valide', 'danger');
-        return;
-      }
+      if (isNaN(cents) || cents <= 0) { showToast('Montant invalide', 'danger'); return; }
       const acc = getActiveAccount();
+      let roundupCents = 0;
+      if (txType === 'expense' && acc.roundupEnabled) {
+        roundupCents = computeRoundup(cents, acc.roundupStepCents);
+        acc.roundupPotCents += roundupCents;
+        acc.pendingTransferCents += roundupCents;
+      }
       acc.transactions.push({
         id: uid(),
         type: txType,
         amountCents: cents,
+        roundupCents,
         category: txCat,
         note: document.getElementById('txNoteInput').value.trim(),
         date: new Date().toISOString()
@@ -2304,18 +2766,23 @@
       closeSheet('txSheet');
       renderAll(true);
       playTaptic(700);
-      showToast(txType === 'expense' ? `− ${fmtEuro(cents)} · ${txCat}` : `+ ${fmtEuro(cents)} · ${txCat}`);
+      const rTxt = roundupCents > 0 ? ` (+${fmtEuro(roundupCents)} arrondi)` : '';
+      showToast(txType === 'expense' ? `− ${fmtEuro(cents)} · ${txCat}${rTxt}` : `+ ${fmtEuro(cents)} · ${txCat}`);
     }
 
     function deleteTx(id) {
       const acc = getActiveAccount();
       const idx = acc.transactions.findIndex(t => t.id === id);
       if (idx < 0) return;
-      lastDeleted = { accountId: acc.id, tx: acc.transactions[idx] };
+      const tx = acc.transactions[idx];
+      lastDeleted = { accountId: acc.id, tx };
+      if (tx.roundupCents > 0) {
+        acc.roundupPotCents = Math.max(0, acc.roundupPotCents - tx.roundupCents);
+        acc.pendingTransferCents = Math.max(0, acc.pendingTransferCents - tx.roundupCents);
+      }
       acc.transactions.splice(idx, 1);
       saveState();
       renderAll(true);
-      playTaptic(430);
       showToast('Mouvement supprimé', 'accent', true);
     }
 
@@ -2324,84 +2791,328 @@
       const acc = appState.accounts.find(a => a.id === lastDeleted.accountId);
       if (acc) {
         acc.transactions.push(lastDeleted.tx);
+        if (lastDeleted.tx.roundupCents > 0) {
+          acc.roundupPotCents += lastDeleted.tx.roundupCents;
+          acc.pendingTransferCents += lastDeleted.tx.roundupCents;
+        }
         saveState();
         renderAll(true);
-        showToast('Mouvement restauré', 'success');
+        showToast('Mouvement restauré');
       }
       lastDeleted = null;
     }
 
     /* ==========================================================================
-       RECALIBRATION
+       LES 6 FONCTIONNALITÉS D'ÉPARGNE ÉTUDIANTE
+       ========================================================================== */
+    function markLivretTransferred() {
+      const acc = getActiveAccount();
+      if (acc.pendingTransferCents <= 0) return;
+      acc.pendingTransferCents = 0;
+      saveState();
+      renderAll(false);
+      playTaptic(700);
+      showToast('Virement livret validé ✓');
+    }
+
+    function saveAutoSaveConfig() {
+      const acc = getActiveAccount();
+      acc.autoSaveEnabled = document.getElementById('autoSaveToggle').checked;
+      const c = parseCents(document.getElementById('autoSaveInput').value);
+      if (!isNaN(c) && c >= 0) acc.autoSaveCents = c;
+      saveState();
+      renderAll(true);
+      showToast('Épargne auto mise à jour');
+    }
+
+    function openGoalSheet() {
+      document.getElementById('goalNameInput').value = '';
+      document.getElementById('goalTargetInput').value = '';
+      openSheet('goalSheet');
+    }
+
+    function saveNewGoal() {
+      const name = document.getElementById('goalNameInput').value.trim();
+      const target = parseCents(document.getElementById('goalTargetInput').value);
+      if (!name || isNaN(target) || target <= 0) { showToast('Nom et cible requis', 'danger'); return; }
+      getActiveAccount().goals.push({ id: uid(), name, targetCents: target, currentCents: 0 });
+      saveState();
+      closeSheet('goalSheet');
+      renderAll(false);
+      showToast(`Cagnotte « ${name} » créée`);
+    }
+
+    function openFundGoalSheet(goalId) {
+      const g = getActiveAccount().goals.find(x => x.id === goalId);
+      if (!g) return;
+      document.getElementById('fundGoalId').value = g.id;
+      document.getElementById('fundGoalTitle').textContent = `Alimenter · ${g.name}`;
+      document.getElementById('fundGoalAmt').value = '';
+      openSheet('fundGoalSheet');
+    }
+
+    function confirmFundGoal() {
+      const acc = getActiveAccount();
+      const g = acc.goals.find(x => x.id === document.getElementById('fundGoalId').value);
+      const amt = parseCents(document.getElementById('fundGoalAmt').value);
+      if (!g || isNaN(amt) || amt <= 0) { showToast('Montant invalide', 'danger'); return; }
+      g.currentCents += amt;
+      acc.pendingTransferCents += amt;
+      saveState();
+      closeSheet('fundGoalSheet');
+      renderAll(true);
+      showToast(`+${fmtEuro(amt)} dans ${g.name}`);
+    }
+
+    function confirmBreakGoal(goalId) {
+      const acc = getActiveAccount();
+      const g = acc.goals.find(x => x.id === goalId);
+      if (!g) return;
+      openConfirm(
+        `Casser « ${g.name} »`,
+        `Les ${fmtEuro(g.currentCents)} seront réinjectés dans ton Vrai dispo et la cagnotte supprimée.`,
+        'Casser la cagnotte',
+        () => {
+          acc.goals = acc.goals.filter(x => x.id !== goalId);
+          saveState();
+          renderAll(true);
+          showToast(`+${fmtEuro(g.currentCents)} réinjectés dans le dispo`, 'amber');
+        }
+      );
+    }
+
+    function secureRemainingToday() {
+      const acc = getActiveAccount();
+      const m = computeMetrics(acc);
+      if (!m.canSecureToday) return;
+      acc.securedDailyCents += m.todayMarginCents;
+      acc.pendingTransferCents += m.todayMarginCents;
+      acc.lastSecuredDate = todayISO(0);
+      saveState();
+      renderAll(true);
+      playTaptic(720);
+      showToast(`+${fmtEuro(m.todayMarginCents)} sécurisés pour ta réserve`);
+    }
+
+    function saveRoundupConfig() {
+      const acc = getActiveAccount();
+      acc.roundupEnabled = document.getElementById('roundupToggle').checked;
+      saveState();
+      renderAll(false);
+    }
+
+    function setRoundupStep(stepCents) {
+      getActiveAccount().roundupStepCents = stepCents;
+      saveState();
+      renderAll(false);
+    }
+
+    function openMovePotToGoalSheet() {
+      const acc = getActiveAccount();
+      const totalPot = acc.roundupPotCents + acc.securedDailyCents;
+      if (totalPot <= 0) { showToast('Tirelire vide', 'amber'); return; }
+      if (!acc.goals.length) { showToast('Crée d’abord une cagnotte', 'amber'); return; }
+      document.getElementById('movePotDesc').textContent = `Choisis la cagnotte qui recevra les ${fmtEuro(totalPot)} de ta tirelire (arrondis + restes du jour).`;
+      document.getElementById('movePotGoalsList').innerHTML = acc.goals.map(g => `
+        <div class="list-row" style="cursor:pointer;" onclick="movePotToGoal('${g.id}')">
+          <div class="row-main"><div class="row-title">${esc(g.name)}</div></div>
+          <span style="color:var(--accent); font-size:12.5px; font-weight:600;">Transférer ›</span>
+        </div>
+      `).join('');
+      openSheet('movePotSheet');
+    }
+
+    function movePotToGoal(goalId) {
+      const acc = getActiveAccount();
+      const g = acc.goals.find(x => x.id === goalId);
+      const totalPot = acc.roundupPotCents + acc.securedDailyCents;
+      if (!g || totalPot <= 0) return;
+      g.currentCents += totalPot;
+      acc.roundupPotCents = 0;
+      acc.securedDailyCents = 0;
+      saveState();
+      closeSheet('movePotSheet');
+      renderAll(false);
+      showToast(`${fmtEuro(totalPot)} transférés vers ${g.name}`);
+    }
+
+    function confirmBreakPots() {
+      const acc = getActiveAccount();
+      const totalPot = acc.roundupPotCents + acc.securedDailyCents;
+      if (totalPot <= 0) { showToast('Tirelire déjà vide', 'amber'); return; }
+      openConfirm(
+        'Casser la tirelire',
+        `Réinjecter ${fmtEuro(totalPot)} (arrondis + restes sécurisés) dans ton Vrai dispo ?`,
+        'Réinjecter dans le dispo',
+        () => {
+          acc.roundupPotCents = 0;
+          acc.securedDailyCents = 0;
+          saveState();
+          renderAll(true);
+          showToast(`+${fmtEuro(totalPot)} réinjectés dans le dispo`, 'amber');
+        }
+      );
+    }
+
+    /* Simulateur & Liste d'attente 24/48/72h */
+    function openSimulatorSheet() {
+      document.getElementById('simNameInput').value = '';
+      document.getElementById('simPriceInput').value = '';
+      document.getElementById('simAfterDispo').textContent = '--';
+      document.getElementById('simDailyImpact').textContent = '--';
+      document.getElementById('simDaysCost').textContent = '--';
+      setSimDelay(48);
+      openSheet('simSheet');
+    }
+
+    function setSimDelay(hours) {
+      simDelayHours = hours;
+      document.getElementById('delay24Btn').classList.toggle('active', hours === 24);
+      document.getElementById('delay48Btn').classList.toggle('active', hours === 48);
+      document.getElementById('delay72Btn').classList.toggle('active', hours === 72);
+    }
+
+    function updateSimPreview() {
+      const price = parseCents(document.getElementById('simPriceInput').value);
+      if (isNaN(price) || price <= 0) {
+        document.getElementById('simAfterDispo').textContent = '--';
+        document.getElementById('simDailyImpact').textContent = '--';
+        document.getElementById('simDaysCost').textContent = '--';
+        return;
+      }
+      const m = computeMetrics(getActiveAccount());
+      const afterDispo = m.vraiDispoCents - price;
+      const newDaily = Math.round(afterDispo / m.cycle.remainingDays);
+      const daysCost = m.dailyBudgetCents > 0 ? (price / m.dailyBudgetCents).toFixed(1).replace('.', ',') : '∞';
+      document.getElementById('simAfterDispo').textContent = fmtEuro(afterDispo);
+      document.getElementById('simDailyImpact').textContent = `${fmtEuro(m.dailyBudgetCents)}/j → ${fmtEuro(newDaily)}/j`;
+      document.getElementById('simDaysCost').textContent = `${daysCost} jours de budget`;
+    }
+
+    function addWaitingItem() {
+      const name = document.getElementById('simNameInput').value.trim();
+      const price = parseCents(document.getElementById('simPriceInput').value);
+      if (!name || isNaN(price) || price <= 0) { showToast('Article et prix requis', 'danger'); return; }
+      getActiveAccount().waitingItems.push({
+        id: uid(),
+        name,
+        priceCents: price,
+        unlockAt: Date.now() + simDelayHours * 3600000
+      });
+      saveState();
+      closeSheet('simSheet');
+      renderAll(false);
+      showToast(`Verrouillé ${simDelayHours} h dans Épargne`);
+    }
+
+    function avoidWaitingItem(id) {
+      const acc = getActiveAccount();
+      const item = acc.waitingItems.find(x => x.id === id);
+      if (!item) return;
+      acc.savedMoneyCents += item.priceCents;
+      acc.waitingItems = acc.waitingItems.filter(x => x.id !== id);
+      saveState();
+      renderAll(false);
+      playTaptic(740);
+      showToast(`Bien joué ! +${fmtEuro(item.priceCents)} sauvés`);
+    }
+
+    function buyWaitingItem(id) {
+      const acc = getActiveAccount();
+      const item = acc.waitingItems.find(x => x.id === id);
+      if (!item || item.unlockAt > Date.now()) return;
+      acc.transactions.push({
+        id: uid(),
+        type: 'expense',
+        amountCents: item.priceCents,
+        roundupCents: 0,
+        category: 'Achats',
+        note: item.name,
+        date: new Date().toISOString()
+      });
+      acc.waitingItems = acc.waitingItems.filter(x => x.id !== id);
+      saveState();
+      renderAll(true);
+      showToast(`Achat enregistré (− ${fmtEuro(item.priceCents)})`);
+    }
+
+    /* Plafonds & Seuil survie */
+    function openCapSheet(cat) {
+      const cap = getActiveAccount().categoryCaps[cat] || 0;
+      document.getElementById('capCatKey').value = cat;
+      document.getElementById('capSheetTitle').textContent = `Plafond · ${cat}`;
+      document.getElementById('capAmtInput').value = cap > 0 ? (cap / 100).toString().replace('.', ',') : '';
+      openSheet('capSheet');
+    }
+
+    function saveCategoryCap() {
+      const cat = document.getElementById('capCatKey').value;
+      const val = document.getElementById('capAmtInput').value.trim();
+      const cents = val === '' ? 0 : parseCents(val);
+      if (isNaN(cents) || cents < 0) { showToast('Plafond invalide', 'danger'); return; }
+      getActiveAccount().categoryCaps[cat] = cents;
+      saveState();
+      closeSheet('capSheet');
+      renderAll(false);
+      showToast('Plafond mis à jour');
+    }
+
+    function saveSurvivalThreshold() {
+      const cents = parseCents(document.getElementById('survivalInput').value);
+      if (isNaN(cents) || cents < 0) { showToast('Seuil invalide', 'danger'); return; }
+      getActiveAccount().survivalThresholdCents = cents;
+      saveState();
+      renderAll(false);
+      showToast('Seuil survie mis à jour');
+    }
+
+    /* ==========================================================================
+       RECALIBRAGE, FIXES, COMPTES & EXPORT/IMPORT SÉPARÉ
        ========================================================================== */
     function openRecalSheet() {
-      const m = computeAccountMetrics(getActiveAccount());
+      const m = computeMetrics(getActiveAccount());
       document.getElementById('recalInput').value = '';
       document.getElementById('recalCurrVal').textContent = fmtEuro(m.vraiDispoCents);
-      document.getElementById('recalTargetVal').textContent = '--';
       document.getElementById('recalDiffVal').textContent = '--';
       openSheet('recalSheet');
-      setTimeout(() => document.getElementById('recalInput').focus(), 220);
     }
 
     function updateRecalPreview() {
-      const m = computeAccountMetrics(getActiveAccount());
       const target = parseCents(document.getElementById('recalInput').value);
-      if (isNaN(target)) {
-        document.getElementById('recalTargetVal').textContent = '--';
-        document.getElementById('recalDiffVal').textContent = '--';
-        return;
-      }
-      const diff = target - m.vraiDispoCents;
-      document.getElementById('recalTargetVal').textContent = fmtEuro(target);
+      if (isNaN(target)) { document.getElementById('recalDiffVal').textContent = '--'; return; }
+      const diff = target - computeMetrics(getActiveAccount()).vraiDispoCents;
       document.getElementById('recalDiffVal').textContent = diff === 0 ? 'Déjà exact' : fmtEuro(diff, true);
     }
 
     function applyRecalibration() {
       const target = parseCents(document.getElementById('recalInput').value);
-      if (isNaN(target)) {
-        showToast('Solde invalide', 'danger');
-        return;
-      }
+      if (isNaN(target)) { showToast('Solde invalide', 'danger'); return; }
       const acc = getActiveAccount();
-      const diff = target - computeAccountMetrics(acc).vraiDispoCents;
-      if (diff === 0) {
-        closeSheet('recalSheet');
-        showToast('Solde déjà exact');
-        return;
+      const diff = target - computeMetrics(acc).vraiDispoCents;
+      if (diff !== 0) {
+        acc.transactions.push({
+          id: uid(), type: 'adjustment', amountCents: diff, roundupCents: 0,
+          category: 'Recalibrage', note: `Solde banque : ${fmtEuro(target)}`, date: new Date().toISOString()
+        });
+        saveState();
       }
-      acc.transactions.push({
-        id: uid(),
-        type: 'adjustment',
-        amountCents: diff,
-        category: 'Recalibrage',
-        note: `Solde banque : ${fmtEuro(target)}`,
-        date: new Date().toISOString()
-      });
-      saveState();
       closeSheet('recalSheet');
       renderAll(true);
-      showToast(`Recalibré (${fmtEuro(diff, true)})`);
+      showToast('Recalibrage appliqué');
     }
 
-    /* ==========================================================================
-       FIXED CHARGES & BUDGET
-       ========================================================================== */
     function saveAccountBudget() {
       const acc = getActiveAccount();
       const cents = parseCents(document.getElementById('budgetInput').value);
       const day = Math.min(28, Math.max(1, parseInt(document.getElementById('payDayInput').value, 10) || 1));
-      if (isNaN(cents) || cents < 0) {
-        showToast('Montant invalide', 'danger');
-        return;
-      }
+      if (isNaN(cents) || cents < 0) { showToast('Montant invalide', 'danger'); return; }
       acc.budgetCents = cents;
       acc.payDay = day;
       acc.cycleKey = getCycleInfo(day).cycleKey;
       acc.isDemo = false;
       saveState();
       renderAll(true);
-      showToast('Budget mis à jour');
+      showToast('Base mensuelle enregistrée');
     }
 
     function openFixedSheet(editId = null) {
@@ -2429,27 +3140,23 @@
       const acc = getActiveAccount();
       const id = document.getElementById('fixedEditId').value;
       const name = document.getElementById('fixedNameInput').value.trim();
-      const amountCents = parseCents(document.getElementById('fixedAmtInput').value);
-      if (!name || isNaN(amountCents) || amountCents <= 0) {
-        showToast('Nom et montant requis', 'danger');
-        return;
-      }
+      const amt = parseCents(document.getElementById('fixedAmtInput').value);
+      if (!name || isNaN(amt) || amt <= 0) { showToast('Nom et montant requis', 'danger'); return; }
       if (id) {
         const idx = acc.fixedCharges.findIndex(f => f.id === id);
-        if (idx >= 0) acc.fixedCharges[idx] = { ...acc.fixedCharges[idx], name, amountCents };
+        if (idx >= 0) acc.fixedCharges[idx] = { ...acc.fixedCharges[idx], name, amountCents: amt };
       } else {
-        acc.fixedCharges.push({ id: uid(), name, amountCents, active: true });
+        acc.fixedCharges.push({ id: uid(), name, amountCents: amt, active: true });
       }
       saveState();
       closeSheet('fixedSheet');
       renderAll(true);
-      showToast(id ? 'Charge modifiée' : 'Charge fixe ajoutée');
+      showToast('Charge fixe enregistrée');
     }
 
     function deleteFixedCharge() {
       const acc = getActiveAccount();
-      const id = document.getElementById('fixedEditId').value;
-      acc.fixedCharges = acc.fixedCharges.filter(f => f.id !== id);
+      acc.fixedCharges = acc.fixedCharges.filter(f => f.id !== document.getElementById('fixedEditId').value);
       saveState();
       closeSheet('fixedSheet');
       renderAll(true);
@@ -2457,28 +3164,23 @@
     }
 
     function toggleFixedActive(id, active) {
-      const acc = getActiveAccount();
-      const f = acc.fixedCharges.find(x => x.id === id);
+      const f = getActiveAccount().fixedCharges.find(x => x.id === id);
       if (!f) return;
       f.active = Boolean(active);
-      playTaptic(active ? 640 : 460);
       saveState();
       renderAll(true);
     }
 
-    /* ==========================================================================
-       MULTI-ACCOUNT MANAGEMENT (ADD / RENAME / THEME / DELETE)
-       ========================================================================== */
+    /* Comptes */
     function openAccountsSheet() {
-      const list = document.getElementById('accountsManageList');
-      list.innerHTML = appState.accounts.map(a => {
+      document.getElementById('accountsManageList').innerHTML = appState.accounts.map(a => {
         const th = THEMES[a.theme] || THEMES.volt;
         return `
-          <div class="list-row no-icon" style="cursor:pointer;" onclick="closeSheet('accountsSheet'); openAccountFormSheet('${a.id}');">
+          <div class="list-row" style="cursor:pointer;" onclick="closeSheet('accountsSheet'); openAccountFormSheet('${a.id}');">
             <span class="acc-dot" style="background:${th.color}; width:10px; height:10px;"></span>
             <div class="row-main">
               <div class="row-title">${esc(a.name)}</div>
-              <div class="row-sub">Budget ${fmtShortEuro(a.budgetCents)} · Cycle le ${a.payDay}</div>
+              <div class="row-sub">Base ${fmtShortEuro(a.budgetCents)} · Cycle le ${a.payDay}</div>
             </div>
             <span style="font-size:12px; color:var(--text-secondary);">Modifier ›</span>
           </div>`;
@@ -2486,12 +3188,9 @@
       openSheet('accountsSheet');
     }
 
-    function renderAccountFormSwatches() {
+    function renderAccFormSwatches() {
       document.getElementById('accFormSwatches').innerHTML = Object.values(THEMES).map(th => `
-        <button type="button" class="swatch-btn ${formThemeId === th.id ? 'selected' : ''}"
-                style="background:${th.color};"
-                title="${th.name}"
-                onclick="formThemeId='${th.id}'; renderAccountFormSwatches();"></button>
+        <button type="button" class="swatch-btn ${formThemeId === th.id ? 'selected' : ''}" style="background:${th.color};" onclick="formThemeId='${th.id}'; renderAccFormSwatches();"></button>
       `).join('');
     }
 
@@ -2505,7 +3204,7 @@
         document.getElementById('accNameInput').value = a.name;
         document.getElementById('accBudgetInput').value = (a.budgetCents / 100).toString().replace('.', ',');
         document.getElementById('accPayDayInput').value = a.payDay;
-        formThemeId = a.theme || 'volt';
+        formThemeId = a.theme;
         delBtn.classList.toggle('hidden', appState.accounts.length <= 1);
       } else {
         document.getElementById('accFormTitle').textContent = 'Nouveau compte';
@@ -2517,76 +3216,44 @@
         formThemeId = Object.keys(THEMES).find(k => !used.includes(k)) || 'emerald';
         delBtn.classList.add('hidden');
       }
-      renderAccountFormSwatches();
+      renderAccFormSwatches();
       openSheet('accountFormSheet');
     }
 
     function saveAccountForm() {
       const id = document.getElementById('accEditId').value;
       const name = document.getElementById('accNameInput').value.trim();
-      const budgetCents = parseCents(document.getElementById('accBudgetInput').value);
-      const payDay = Math.min(28, Math.max(1, parseInt(document.getElementById('accPayDayInput').value, 10) || 1));
-
-      if (!name || isNaN(budgetCents) || budgetCents < 0) {
-        showToast('Nom et budget valides requis', 'danger');
-        return;
-      }
-
+      const budget = parseCents(document.getElementById('accBudgetInput').value);
+      const day = Math.min(28, Math.max(1, parseInt(document.getElementById('accPayDayInput').value, 10) || 1));
+      if (!name || isNaN(budget) || budget < 0) { showToast('Nom et budget requis', 'danger'); return; }
       if (id) {
         const a = appState.accounts.find(x => x.id === id);
-        if (a) {
-          a.name = name;
-          a.budgetCents = budgetCents;
-          a.payDay = payDay;
-          a.theme = formThemeId;
-          a.cycleKey = getCycleInfo(payDay).cycleKey;
-        }
+        if (a) { a.name = name; a.budgetCents = budget; a.payDay = day; a.theme = formThemeId; a.cycleKey = getCycleInfo(day).cycleKey; }
         showToast('Compte mis à jour');
       } else {
-        const newAcc = {
-          id: uid(),
-          name,
-          theme: formThemeId,
-          budgetCents,
-          payDay,
-          cycleKey: getCycleInfo(payDay).cycleKey,
-          isDemo: false,
-          fixedCharges: [],
-          transactions: []
-        };
-        appState.accounts.push(newAcc);
-        appState.activeAccountId = newAcc.id;
+        const n = createBlankAccount(name, formThemeId, budget, day);
+        appState.accounts.push(n);
+        appState.activeAccountId = n.id;
         showToast(`Compte « ${name} » créé`);
       }
-
       saveState();
       closeSheet('accountFormSheet');
       renderAll(true);
     }
 
     function confirmDeleteAccount() {
-      if (appState.accounts.length <= 1) {
-        showToast('Impossible de supprimer le dernier compte', 'danger');
-        return;
-      }
+      if (appState.accounts.length <= 1) return;
       const id = document.getElementById('accEditId').value;
-      const acc = appState.accounts.find(a => a.id === id);
+      const acc = appState.accounts.find(x => x.id === id);
       if (!acc) return;
       closeSheet('accountFormSheet');
-      openConfirm(
-        `Supprimer « ${acc.name} »`,
-        'Toutes les données de ce compte (charges fixes et mouvements) seront effacées définitivement. Tes autres comptes ne seront pas touchés.',
-        'Supprimer ce compte',
-        () => {
-          appState.accounts = appState.accounts.filter(a => a.id !== id);
-          if (appState.activeAccountId === id) {
-            appState.activeAccountId = appState.accounts[0].id;
-          }
-          saveState();
-          renderAll(true);
-          showToast('Compte supprimé');
-        }
-      );
+      openConfirm(`Supprimer « ${acc.name} »`, 'Toutes les données de ce compte seront effacées. Tes autres comptes restent intacts.', 'Supprimer', () => {
+        appState.accounts = appState.accounts.filter(x => x.id !== id);
+        if (appState.activeAccountId === id) appState.activeAccountId = appState.accounts[0].id;
+        saveState();
+        renderAll(true);
+        showToast('Compte supprimé');
+      });
     }
 
     function renameActiveAccount() {
@@ -2598,49 +3265,34 @@
       showToast('Nom mis à jour');
     }
 
-    function changeActiveAccountTheme(themeId) {
-      playTaptic(600);
+    function changeActiveTheme(themeId) {
       getActiveAccount().theme = themeId;
       saveState();
       renderAll(false);
     }
 
-    /* ==========================================================================
-       REAL MODE, SOUND, CYCLE RESET & STRICTLY SEPARATE JSON BACKUP
-       ========================================================================== */
     function openRealModeSheet() {
-      const acc = getActiveAccount();
       document.getElementById('realBudgetInput').value = '';
-      document.getElementById('realPayDayInput').value = acc.payDay;
+      document.getElementById('realPayDayInput').value = getActiveAccount().payDay;
       openSheet('realModeSheet');
-      setTimeout(() => document.getElementById('realBudgetInput').focus(), 220);
     }
 
     function applyRealMode() {
-      const cents = parseCents(document.getElementById('realBudgetInput').value);
+      const budget = parseCents(document.getElementById('realBudgetInput').value);
       const day = Math.min(28, Math.max(1, parseInt(document.getElementById('realPayDayInput').value, 10) || 1));
-      if (isNaN(cents) || cents <= 0) {
-        showToast('Entre un budget valide', 'danger');
-        return;
-      }
-      const acc = getActiveAccount();
-      acc.budgetCents = cents;
-      acc.payDay = day;
-      acc.cycleKey = getCycleInfo(day).cycleKey;
-      acc.isDemo = false;
-      acc.fixedCharges = [];
-      acc.transactions = [];
+      if (isNaN(budget) || budget <= 0) { showToast('Montant invalide', 'danger'); return; }
+      const old = getActiveAccount();
+      const fresh = createBlankAccount(old.name, old.theme, budget, day);
+      fresh.id = old.id;
+      const idx = appState.accounts.findIndex(a => a.id === old.id);
+      appState.accounts[idx] = fresh;
       saveState();
       closeSheet('realModeSheet');
       renderAll(true);
-      showToast('Mode réel activé sur ce compte', 'success');
+      showToast('Mode réel activé');
     }
 
-    function toggleSound(enabled) {
-      appState.soundEnabled = Boolean(enabled);
-      saveState();
-      if (enabled) playTaptic(640);
-    }
+    function toggleSound(v) { appState.soundEnabled = Boolean(v); saveState(); if (v) playTaptic(640); }
 
     function openConfirm(title, msg, okLabel, onOk) {
       document.getElementById('confirmTitle').textContent = title;
@@ -2653,31 +3305,23 @@
 
     function confirmResetCycle() {
       const acc = getActiveAccount();
-      openConfirm(
-        'Nouveau cycle',
-        `Les mouvements du compte « ${acc.name} » seront remis à zéro. Ton budget et tes charges fixes restent intacts.`,
-        'Démarrer le nouveau cycle',
-        () => {
-          acc.transactions = [];
-          acc.cycleKey = getCycleInfo(acc.payDay).cycleKey;
-          acc.isDemo = false;
-          saveState();
-          renderAll(true);
-          switchTab('dispo', 0);
-          showToast('Nouveau cycle démarré');
-        }
-      );
+      openConfirm('Nouveau cycle', `Remettre à zéro les mouvements du compte « ${acc.name} » ?`, 'Démarrer', () => {
+        acc.transactions = [];
+        acc.securedDailyCents = 0;
+        acc.lastSecuredDate = null;
+        acc.isDemo = false;
+        acc.cycleKey = getCycleInfo(acc.payDay).cycleKey;
+        saveState();
+        renderAll(true);
+        switchTab('dispo', 0);
+        showToast('Nouveau cycle démarré');
+      });
     }
 
     function exportActiveAccountJSON() {
       const acc = getActiveAccount();
       const slug = acc.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'compte';
-      const payload = {
-        kovaAccountExport: 1,
-        exportedAt: new Date().toISOString(),
-        account: acc
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ kovaAccountExport: 2, exportedAt: new Date().toISOString(), account: acc }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -2689,10 +3333,7 @@
       showToast(`kova-${slug}.json exporté`);
     }
 
-    function triggerImport(mode) {
-      importMode = mode;
-      document.getElementById('importJsonInput').click();
-    }
+    function triggerImport(mode) { importMode = mode; document.getElementById('importJsonInput').click(); }
 
     function handleImportJSON(e) {
       const file = e.target.files[0];
@@ -2701,36 +3342,25 @@
       reader.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          const importedAcc = parsed.account || parsed;
-          if (!importedAcc || typeof importedAcc.budgetCents !== 'number' || !Array.isArray(importedAcc.transactions)) {
-            throw new Error('Invalid format');
-          }
-          const sanitized = {
-            id: uid(),
-            name: String(importedAcc.name || 'Compte importé').slice(0, 22),
-            theme: THEMES[importedAcc.theme] ? importedAcc.theme : 'volt',
-            budgetCents: importedAcc.budgetCents,
-            payDay: Math.min(28, Math.max(1, parseInt(importedAcc.payDay, 10) || 1)),
-            cycleKey: importedAcc.cycleKey || getCycleInfo(importedAcc.payDay).cycleKey,
-            isDemo: false,
-            fixedCharges: Array.isArray(importedAcc.fixedCharges) ? importedAcc.fixedCharges : [],
-            transactions: importedAcc.transactions
-          };
-
+          const rawAcc = parsed.account || parsed;
+          if (!rawAcc || typeof rawAcc.budgetCents !== 'number') throw new Error();
+          const norm = normalizeAccount(rawAcc);
+          norm.isDemo = false;
           if (importMode === 'replace') {
             const idx = appState.accounts.findIndex(a => a.id === appState.activeAccountId);
-            sanitized.id = appState.accounts[idx].id;
-            appState.accounts[idx] = sanitized;
-            showToast('Compte restauré depuis JSON', 'success');
+            norm.id = appState.accounts[idx].id;
+            appState.accounts[idx] = norm;
+            showToast('Compte restauré');
           } else {
-            appState.accounts.push(sanitized);
-            appState.activeAccountId = sanitized.id;
-            showToast(`Nouveau compte « ${sanitized.name} » importé`, 'success');
+            norm.id = uid();
+            appState.accounts.push(norm);
+            appState.activeAccountId = norm.id;
+            showToast(`Compte « ${norm.name} » importé`);
           }
           saveState();
           renderAll(true);
         } catch (_) {
-          showToast('Fichier JSON de compte invalide', 'danger');
+          showToast('Fichier JSON invalide', 'danger');
         } finally {
           e.target.value = '';
         }
@@ -2738,25 +3368,16 @@
       reader.readAsText(file);
     }
 
-    /* ==========================================================================
-       KEYBOARD SUPPORT FOR DESKTOP TESTING
-       ========================================================================== */
-    document.addEventListener('keydown', (e) => {
-      if (!document.getElementById('txSheet').classList.contains('open')) return;
-      if (document.activeElement === document.getElementById('txNoteInput')) {
-        if (e.key === 'Enter') { e.preventDefault(); submitTx(); }
-        return;
+    /* Live 1s Countdown Ticker for Waiting List */
+    setInterval(() => {
+      if (!appState) return;
+      const acc = getActiveAccount();
+      if (acc.waitingItems && acc.waitingItems.length > 0) {
+        renderWaitingList(acc);
       }
-      if (e.key >= '0' && e.key <= '9') { e.preventDefault(); numPress(e.key); }
-      else if (e.key === ',' || e.key === '.') { e.preventDefault(); numPress(','); }
-      else if (e.key === 'Backspace') { e.preventDefault(); numPress('back'); }
-      else if (e.key === 'Enter') { e.preventDefault(); submitTx(); }
-      else if (e.key === 'Escape') closeSheet('txSheet');
-    });
+    }, 1000);
 
-    /* ==========================================================================
-       INIT
-       ========================================================================== */
+    /* Init */
     window.addEventListener('DOMContentLoaded', () => {
       generateAppleTouchIconPNG();
       loadState();
