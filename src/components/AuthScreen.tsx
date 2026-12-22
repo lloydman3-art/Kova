@@ -26,8 +26,9 @@ export function AuthScreen({ accent, onAuthenticated }: AuthScreenProps) {
       setError('Choisis un nom d’utilisateur (2 caractères min.).');
       return;
     }
-    if (password.length < 4) {
-      setError('Le mot de passe doit contenir au moins 4 caractères.');
+    const minPasswordLen = isSupabaseConfigured ? 6 : 4;
+    if (password.length < minPasswordLen) {
+      setError(`Le mot de passe doit contenir au moins ${minPasswordLen} caractères.`);
       return;
     }
 

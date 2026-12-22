@@ -12,7 +12,12 @@ import {
   normalizeAccount,
   saveLocalState,
 } from '../lib/jsonSync';
-import { isSupabaseConfigured, pushCloudState, getCloudSession } from '../lib/supabase';
+import {
+  isSupabaseConfigured,
+  pullCloudState,
+  pushCloudState,
+  getCloudSession,
+} from '../lib/supabase';
 import type {
   BudgetEvent,
   CategoryId,
@@ -31,9 +36,18 @@ export function useKovaStore(username: string, pinHash: string | null) {
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(
     isSupabaseConfigured ? 'synced' : 'local'
   );
+  const [syncError, setSyncError] = useState<string | null>(null);
   const [toast, setToast] = useState<{ message: string; undoFn: (() => void) | null } | null>(null);
   const toastTimer = useRef<number | null>(null);
   const syncTimer = useRef<number | null>(null);
+  const cloudReadyRef = useRef<boolean>(!isSupabaseConfigured);
+  const stateRef = useRef<KovaState>(state);
+  const usernameRef = useRef<string>(username);
+  const pinHashRef = useRef<string | null>(pinHash);
+
+  stateRef.current = state;
+  usernameRef.current = username;
+  pinHashRef.current = pinHash;
 
   const activeAccount =
     state.accounts.find((a) => a.id === state.activeAccountId) ?? state.accounts[0];
@@ -49,13 +63,146 @@ export function useKovaStore(username: string, pinHash: string | null) {
     setToast(null);
   }, []);
 
-  // Persist locally on every change + optional dormant Supabase push
+  const retrySync = useCallback(async () => {
+    if (!isSupabaseConfigured) {
+      setSyncStatus('local');
+      setSyncError(null);
+      return;
+    }
+    if (!navigator.onLine) {
+      setSyncStatus('offline');
+      setSyncError('Pas de connexion réseau');
+      showToast('Hors-ligne — pas de connexion réseau');
+      return;
+    }
+    setSyncError(null);
+    setSyncStatus('syncing');
+    try {
+      const session = await getCloudSession();
+      if (!session) {
+        setSyncStatus('local');
+        setSyncError(null);
+        return;
+      }
+      const res = await pushCloudState(
+        session.user.id,
+        usernameRef.current,
+        stateRef.current,
+        pinHashRef.current
+      );
+      if (res.ok) {
+        setSyncStatus('synced');
+        setSyncError(null);
+        showToast('Synchronisé');
+      } else {
+        setSyncStatus('offline');
+        setSyncError(res.error);
+        showToast(res.error ? `Synchro échouée : ${res.error}` : 'Synchro échouée');
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Erreur réseau';
+      setSyncStatus('offline');
+      setSyncError(msg);
+      showToast(`Synchro échouée : ${msg}`);
+    }
+  }, [showToast]);
+
+  // Initial pull from Supabase so local defaults never overwrite existing cloud data
+  useEffect(() => {
+    if (!isSupabaseConfigured) {
+      cloudReadyRef.current = true;
+      setSyncStatus('local');
+      setSyncError(null);
+      return;
+    }
+    let cancelled = false;
+    cloudReadyRef.current = false;
+
+    (async () => {
+      if (!navigator.onLine) {
+        if (!cancelled) {
+          setSyncStatus('offline');
+          cloudReadyRef.current = true;
+        }
+        return;
+      }
+      try {
+        const session = await getCloudSession();
+        if (cancelled) return;
+        if (!session) {
+          setSyncStatus('local');
+          setSyncError(null);
+          cloudReadyRef.current = true;
+          return;
+        }
+        setSyncStatus('syncing');
+        const cloud = await pullCloudState(session.user.id);
+        if (cancelled) return;
+        if (cloud && cloud.accounts.length > 0) {
+          const normalized = cloud.accounts.map((acc) => normalizeAccount(acc));
+          setState((prev) => ({
+            ...prev,
+            accounts: normalized,
+            theme: cloud.theme ?? prev.theme,
+            neonIntensity: cloud.neonIntensity ?? prev.neonIntensity,
+            activeAccountId:
+              cloud.activeAccountId && normalized.some((a) => a.id === cloud.activeAccountId)
+                ? cloud.activeAccountId
+                : normalized[0].id,
+          }));
+          cloudReadyRef.current = true;
+          setSyncStatus('synced');
+          setSyncError(null);
+        } else {
+          cloudReadyRef.current = true;
+          const res = await pushCloudState(
+            session.user.id,
+            username,
+            stateRef.current,
+            pinHashRef.current
+          );
+          if (cancelled) return;
+          setSyncStatus(res.ok ? 'synced' : 'offline');
+          setSyncError(res.ok ? null : res.error);
+        }
+      } catch (err) {
+        if (cancelled) return;
+        cloudReadyRef.current = true;
+        setSyncStatus('offline');
+        setSyncError(err instanceof Error ? err.message : 'Erreur réseau');
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [username]);
+
+  // Listen to browser online/offline transitions
+  useEffect(() => {
+    if (!isSupabaseConfigured) return;
+    const onOnline = () => {
+      void retrySync();
+    };
+    const onOffline = () => {
+      setSyncStatus('offline');
+    };
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, [retrySync]);
+
+  // Persist locally on every change + debounced Supabase push
   useEffect(() => {
     saveLocalState(state);
     if (!isSupabaseConfigured) {
       setSyncStatus('local');
       return;
     }
+    if (!cloudReadyRef.current) return;
     if (syncTimer.current) window.clearTimeout(syncTimer.current);
     syncTimer.current = window.setTimeout(async () => {
       if (!navigator.onLine) {
@@ -67,14 +214,20 @@ export function useKovaStore(username: string, pinHash: string | null) {
         const session = await getCloudSession();
         if (!session) {
           setSyncStatus('local');
+          setSyncError(null);
           return;
         }
-        const ok = await pushCloudState(session.user.id, username, state, pinHash);
-        setSyncStatus(ok ? 'synced' : 'offline');
-      } catch {
+        const res = await pushCloudState(session.user.id, username, state, pinHash);
+        setSyncStatus(res.ok ? 'synced' : 'offline');
+        setSyncError(res.ok ? null : res.error);
+      } catch (err) {
         setSyncStatus('offline');
+        setSyncError(err instanceof Error ? err.message : 'Erreur réseau');
       }
     }, 650);
+    return () => {
+      if (syncTimer.current) window.clearTimeout(syncTimer.current);
+    };
   }, [state, username, pinHash]);
 
   // Apply theme, neon intensity, and active account accent CSS variables
@@ -548,6 +701,8 @@ export function useKovaStore(username: string, pinHash: string | null) {
     state,
     activeAccount,
     syncStatus,
+    syncError,
+    retrySync,
     toast,
     showToast,
     dismissToast,

@@ -7,6 +7,8 @@ interface HeaderProps {
   activeAccount: KovaAccount;
   theme: ThemeMode;
   syncStatus: SyncStatus;
+  syncError?: string | null;
+  onRetrySync?: () => void;
   canLock: boolean;
   onSelectAccount: (id: string) => void;
   onOpenAccounts: () => void;
@@ -19,6 +21,8 @@ export function Header({
   activeAccount,
   theme,
   syncStatus,
+  syncError,
+  onRetrySync,
   canLock,
   onSelectAccount,
   onOpenAccounts,
@@ -52,13 +56,27 @@ export function Header({
             <div className="font-display text-sm font-bold tracking-[0.14em] leading-none">
               KOVA
             </div>
-            <div
-              className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium leading-none"
-              style={{ color: 'var(--text-muted)' }}
-            >
-              <SyncIcon size={10} className={syncStatus === 'syncing' ? 'animate-spin' : ''} />
-              {syncMeta.label}
-            </div>
+            {syncStatus === 'offline' && onRetrySync ? (
+              <button
+                type="button"
+                onClick={onRetrySync}
+                title={syncError ?? 'Réessayer la synchro'}
+                className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium leading-none transition-opacity hover:opacity-80 active:scale-95"
+                style={{ color: 'var(--danger)' }}
+              >
+                <SyncIcon size={10} />
+                {syncMeta.label}
+              </button>
+            ) : (
+              <div
+                className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium leading-none"
+                style={{ color: 'var(--text-muted)' }}
+                title={syncError ?? undefined}
+              >
+                <SyncIcon size={10} className={syncStatus === 'syncing' ? 'animate-spin' : ''} />
+                {syncMeta.label}
+              </div>
+            )}
           </div>
         </div>
 

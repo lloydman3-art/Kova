@@ -105,3 +105,10 @@ drop policy if exists "kova_archives_delete_own" on public.kova_archives;
 create policy "kova_archives_delete_own"
   on public.kova_archives for delete
   using (auth.uid() = user_id);
+
+-- Droits SQL explicites pour le rôle authenticated (la RLS reste active)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.kova_profiles to authenticated;
+grant select, insert, update, delete on public.kova_accounts to authenticated;
+grant select, insert, update, delete on public.kova_archives to authenticated;
+

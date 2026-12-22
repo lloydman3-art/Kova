@@ -198,6 +198,8 @@ export default function App() {
             activeAccount={activeAccount}
             theme={state.theme}
             syncStatus={store.syncStatus}
+            syncError={store.syncError}
+            onRetrySync={store.retrySync}
             canLock={Boolean(profile?.pinEnabled && profile?.pinHash)}
             onSelectAccount={store.setActiveAccountId}
             onOpenAccounts={() => setAccountSheetOpen(true)}

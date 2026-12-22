@@ -75,20 +75,31 @@ export async function signOutCloud(): Promise<void> {
   await sb.auth.signOut();
 }
 
-export async function pushCloudState(userId: string, username: string, state: KovaState, pinHash: string | null): Promise<boolean> {
+export async function pushCloudState(
+  userId: string,
+  username: string,
+  state: KovaState,
+  pinHash: string | null
+): Promise<{ ok: boolean; error: string | null }> {
   const sb = getSupabaseClient();
-  if (!sb) return false;
+  if (!sb) return { ok: false, error: 'Supabase non configuré.' };
 
-  const { error: profileErr } = await sb.from('kova_profiles').upsert({
-    user_id: userId,
-    username,
-    pin_hash: pinHash,
-    theme: state.theme,
-    neon_intensity: state.neonIntensity,
-    active_account_id: state.activeAccountId,
-    updated_at: new Date().toISOString(),
-  });
-  if (profileErr) return false;
+  const { error: profileErr } = await sb.from('kova_profiles').upsert(
+    {
+      user_id: userId,
+      username,
+      pin_hash: pinHash,
+      theme: state.theme,
+      neon_intensity: state.neonIntensity,
+      active_account_id: state.activeAccountId,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: 'user_id' }
+  );
+  if (profileErr) {
+    console.error('[KOVA sync] kova_profiles:', profileErr);
+    return { ok: false, error: profileErr.message };
+  }
 
   const accountRows = state.accounts.map((acc) => ({
     id: acc.id,
@@ -98,8 +109,13 @@ export async function pushCloudState(userId: string, username: string, state: Ko
   }));
 
   if (accountRows.length > 0) {
-    const { error: accErr } = await sb.from('kova_accounts').upsert(accountRows);
-    if (accErr) return false;
+    const { error: accErr } = await sb
+      .from('kova_accounts')
+      .upsert(accountRows, { onConflict: 'user_id,id' });
+    if (accErr) {
+      console.error('[KOVA sync] kova_accounts:', accErr);
+      return { ok: false, error: accErr.message };
+    }
   }
 
   const archiveRows = state.accounts.flatMap((acc) =>
@@ -112,10 +128,16 @@ export async function pushCloudState(userId: string, username: string, state: Ko
     }))
   );
   if (archiveRows.length > 0) {
-    await sb.from('kova_archives').upsert(archiveRows);
+    const { error: archiveErr } = await sb
+      .from('kova_archives')
+      .upsert(archiveRows, { onConflict: 'user_id,id' });
+    if (archiveErr) {
+      console.error('[KOVA sync] kova_archives:', archiveErr);
+      return { ok: false, error: archiveErr.message };
+    }
   }
 
-  return true;
+  return { ok: true, error: null };
 }
 
 export async function pullCloudState(userId: string): Promise<{
