@@ -1,0 +1,386 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #C6FF3D;
+  --accent-rgb: 198, 255, 61;
+  --accent-ink: #050607;
+  --radius-card: 24px;
+  --radius-capsule: 18px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+/* =====================================================================
+   DARK THEME — Obsidian OLED & High Neon Liquid Glass
+   ===================================================================== */
+[data-theme='dark'] {
+  --bg: #050607;
+  --bg-elevated: #0b0d0c;
+  --surface: rgba(16, 18, 21, 0.72);
+  --surface-strong: rgba(20, 23, 27, 0.86);
+  --surface-subtle: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #f5f7f8;
+  --text-muted: rgba(245, 247, 248, 0.62);
+  --text-subtle: rgba(245, 247, 248, 0.42);
+  --danger: #ff453a;
+  --warning: #ffb800;
+  --success: #30d158;
+  --dock-bg: rgba(12, 14, 17, 0.78);
+  --sheet-bg: rgba(12, 14, 17, 0.96);
+  --numpad-key: rgba(255, 255, 255, 0.06);
+  --numpad-key-active: rgba(255, 255, 255, 0.14);
+  --shadow-card: 0 18px 46px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --aurora-opacity: 0.42;
+  --hero-glow: 0 0 64px -18px rgba(var(--accent-rgb), 0.52);
+  --accent-border: rgba(var(--accent-rgb), 0.36);
+  --accent-soft: rgba(var(--accent-rgb), 0.14);
+}
+
+[data-theme='dark'][data-neon='medium'] {
+  --aurora-opacity: 0.22;
+  --hero-glow: 0 0 42px -20px rgba(var(--accent-rgb), 0.3);
+  --accent-border: rgba(var(--accent-rgb), 0.22);
+  --accent-soft: rgba(var(--accent-rgb), 0.1);
+}
+
+[data-theme='dark'][data-neon='low'] {
+  --aurora-opacity: 0.06;
+  --hero-glow: 0 12px 32px -20px rgba(0, 0, 0, 0.75);
+  --accent-border: rgba(255, 255, 255, 0.14);
+  --accent-soft: rgba(var(--accent-rgb), 0.08);
+}
+
+/* =====================================================================
+   LIGHT THEME — Ceramic Porcelain & Jet-Black Obsidian (ZERO NEON GLOW)
+   ===================================================================== */
+[data-theme='light'] {
+  --bg: #e9eaeb;
+  --bg-elevated: #f4f5f4;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --surface-subtle: #f2f3f5;
+  --surface-hover: #e8eaed;
+  --border: #d8dbe0;
+  --border-strong: #c2c6cd;
+  --text: #0b0c0e;
+  --text-muted: #555961;
+  --text-subtle: #7e838c;
+  --danger: #d92d20;
+  --warning: #b54708;
+  --success: #067647;
+  --dock-bg: rgba(255, 255, 255, 0.88);
+  --sheet-bg: #f8f8f9;
+  --numpad-key: #ffffff;
+  --numpad-key-active: #e6e8ec;
+  --shadow-card: 0 10px 28px -16px rgba(11, 12, 14, 0.14), 0 1px 2px rgba(11, 12, 14, 0.04);
+  --aurora-opacity: 0;
+  --hero-glow: 0 20px 44px -18px rgba(11, 12, 14, 0.28);
+  --accent-border: #d8dbe0;
+  --accent-soft: rgba(11, 12, 14, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  transition: background-color 0.28s ease, color 0.22s ease;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv05' 1;
+}
+
+/* Strictly non-interactive decorative background layers */
+.kova-aurora-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--aurora-opacity);
+  transition: opacity 0.4s ease;
+}
+
+.kova-aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(95px);
+  pointer-events: none;
+  will-change: transform;
+  animation: kova-drift 18s ease-in-out infinite alternate;
+}
+
+.kova-aurora-blob.b1 {
+  width: 360px;
+  height: 360px;
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.72) 0%, transparent 72%);
+}
+
+.kova-aurora-blob.b2 {
+  width: 300px;
+  height: 300px;
+  top: 22%;
+  right: -110px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.48) 0%, transparent 70%);
+  animation-delay: -6s;
+}
+
+.kova-aurora-blob.b3 {
+  width: 320px;
+  height: 320px;
+  bottom: -140px;
+  left: 25%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.34) 0%, transparent 72%);
+  animation-delay: -11s;
+}
+
+@keyframes kova-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(26px, 18px, 0) scale(1.08);
+  }
+}
+
+.kova-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  padding-top: calc(10px + var(--safe-top));
+  padding-bottom: calc(104px + var(--safe-bottom));
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@media (min-width: 900px) {
+  .kova-shell {
+    max-width: 780px;
+    padding-left: 28px;
+    padding-right: 28px;
+    padding-top: 20px;
+  }
+}
+
+/* Glass / Porcelain cards */
+.kova-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme='dark'] .kova-card {
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+.kova-capsule {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-capsule);
+  transition: transform 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme='dark'] .kova-capsule {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.kova-capsule:active {
+  transform: scale(0.988);
+}
+
+/* Hero Card */
+.kova-hero-dark {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--accent-border);
+  background: linear-gradient(
+    145deg,
+    rgba(22, 26, 29, 0.88) 0%,
+    rgba(10, 12, 14, 0.94) 100%
+  );
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow: var(--hero-glow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.kova-hero-caustic {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(var(--accent-rgb), 0.26) 0%, transparent 45%),
+    radial-gradient(circle at 12% 90%, rgba(var(--accent-rgb), 0.14) 0%, transparent 45%);
+}
+
+[data-neon='low'] .kova-hero-caustic {
+  background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.06) 0%, transparent 45%);
+}
+
+/* Light mode Split Hero Card: obsidian top + silk waves + crisp white strip */
+.kova-hero-light {
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid #d4d7dc;
+  box-shadow: 0 18px 40px -20px rgba(11, 12, 14, 0.34);
+  background: #ffffff;
+}
+
+.kova-hero-light-top {
+  position: relative;
+  overflow: hidden;
+  background: #0b0c0e;
+  color: #ffffff;
+}
+
+.kova-hero-light-strip {
+  background: #ffffff;
+  color: #0b0c0e;
+  border-top: 1px solid #ebedf0;
+}
+
+/* Bottom floating dock */
+.kova-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 40;
+  width: min(calc(100% - 28px), 410px);
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--dock-bg);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.45);
+}
+
+/* Privacy mode blur */
+.privacy-on .sensitive {
+  filter: blur(9px);
+  user-select: none;
+}
+
+.sensitive {
+  transition: filter 0.2s ease;
+}
+
+/* Text inputs (NEVER used for amounts) */
+@layer components {
+  .kova-text-input {
+    width: 100%;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .kova-text-input:focus {
+    border-color: var(--accent);
+  }
+
+  .kova-text-input::placeholder {
+    color: var(--text-subtle);
+  }
+}
+
+/* Caret blink for KovaNumpad AmountField */
+@keyframes kova-caret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.kova-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.9em;
+  border-radius: 2px;
+  margin-left: 2px;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  animation: kova-caret 1s step-end infinite;
+}
+
+[data-theme='light'] .kova-caret {
+  background: #0b0c0e;
+}
+
+/* Accent button helper */
+.kova-btn-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.14s ease, filter 0.18s ease, box-shadow 0.2s ease;
+}
+
+[data-theme='dark'][data-neon='high'] .kova-btn-accent {
+  box-shadow: 0 10px 26px -10px rgba(var(--accent-rgb), 0.58);
+}
+
+[data-theme='light'] .kova-btn-accent {
+  background: #0b0c0e;
+  color: #ffffff;
+  box-shadow: 0 8px 20px -10px rgba(11, 12, 14, 0.35);
+}
+
+.kova-btn-accent:active {
+  transform: scale(0.975);
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .kova-aurora-blob {
+    animation: none;
+  }
+}
