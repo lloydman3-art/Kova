@@ -33,7 +33,7 @@ export function usernameToEmail(username: string): string {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9._-]/g, '');
-  return `${clean || 'user'}@kova.local`;
+  return `${clean || 'user'}@kova-app.com`;
 }
 
 export async function getCloudSession(): Promise<Session | null> {
